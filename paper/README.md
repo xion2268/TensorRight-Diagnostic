@@ -1,10 +1,14 @@
-# Paper
+# Paper Submission Note
 
-This folder may contain the final course report associated with the artifact repository:
+The final course report is submitted separately through the course Dropbox.
 
-- `TensorRight_Final_Report.docx`
-- `TensorRight_Final_Report.pdf`
+This GitHub repository is the accompanying artifact repository. It contains:
+- the modified TensorRight-based code used in the study,
+- diagnostic experiment scripts,
+- selected raw outputs,
+- report-ready summaries,
+- reproducibility and attribution documentation.
 
-The repository URL reported in the manuscript is:
+Repository URL referenced in the report:
 
 `https://github.com/xion2268/TensorRight-Diagnostic`
