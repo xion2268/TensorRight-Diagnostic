@@ -1,0 +1,38 @@
+"############################## higher_rank_pad_rule02 ##############################"
+====> Pad(A, val, low_int_high) ⇒ Pad(A, val, low_0_high)
+>>> Bool
+Verifying rule Pad(A, val, low_int_high) ⇒ Pad(A, val, low_0_high)
+Verifying rule Pad(A, val, low_int_high) ⇒ Pad(A, val, low_0_high)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 2
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 2
+[BOUND-INFERENCE-END]: elapsed=0.23064608899949235s
+Inferred bounds: fromList [(rclass0,2),(rclass1,2)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass0,2),(rclass1,2)]
+[INFO-Bool]: Number of bounded verification tasks: 4
+[HIGHER-RANK-PROBE]: requested ranks=[3,4]
+[HIGHER-RANK-PROBE]: additional diagnostic tasks=6
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,3),(rclass1,3)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,3),(rclass1,2)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,2),(rclass1,3)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,4),(rclass1,4)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,4),(rclass1,2)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,2),(rclass1,4)]
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass1,1)]
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=273.97664663400064s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=7.692279099865118e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=8.704189999843948e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass1,1)], elapsed=274.14400707499954s
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass1,2)]
+Verifying with ndim: fromList [(rclass0,1),(rclass1,2)]
+[STAGE-START]: precondition-weakest-check

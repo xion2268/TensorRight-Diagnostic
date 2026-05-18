@@ -1,0 +1,165 @@
+tensor-right-0.1.0.0: unregistering (components added: exe:rules-xla-divmod)
+tensor-right> build (lib + exe) with ghc-9.10.1
+Preprocessing library for tensor-right-0.1.0.0...
+Building library for tensor-right-0.1.0.0...
+Preprocessing executable 'rules-xla-divmod' for tensor-right-0.1.0.0...
+Building executable 'rules-xla-divmod' for tensor-right-0.1.0.0...
+[1 of 2] Compiling Main [Source file changed]
+[3 of 3] Linking .stack-work/dist/x86_64-linux-tinfo6/ghc-9.10.1/build/rules-xla-divmod/rules-xla-divmod [Objects changed]
+tensor-right> copy/register
+Installing library in /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/.stack-work/install/x86_64-linux-tinfo6/c77e311363b1ed640c7ff7b1f6e8c2ced9051d57ef761ff538c7a4939fffff1d/9.10.1/lib/x86_64-linux-ghc-9.10.1-abbb/tensor-right-0.1.0.0-2pCnxPbV3LpLiWmyWQFNzN
+Installing executable rules-xla-divmod in /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/.stack-work/install/x86_64-linux-tinfo6/c77e311363b1ed640c7ff7b1f6e8c2ced9051d57ef761ff538c7a4939fffff1d/9.10.1/bin
+Registering library for tensor-right-0.1.0.0...
+"############################## rule01 ##############################"
+====> Div(A, 1) ⇒ A
+>>> Int
+Verifying rule Div(A, 1) ⇒ A
+Verifying rule Div(A, 1) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.147079529999246s] Verification succeeded.
+>>> Real
+Verifying rule Div(A, 1) ⇒ A
+Verifying rule Div(A, 1) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 1
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [9.901007200096501e-2s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.24608960200021102s] Verification succeeded.
+"############################## rule02 ##############################"
+====> Div(A, Const) ⇒ Mul(A, 1/Const)
+Verifying rule Div(A, Const) ⇒ Mul(A, 1/Const)
+Verifying rule Div(A, Const) ⇒ Mul(A, 1/Const)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 1
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO]: Inferred bounds: fromList [(rclass,1)]
+[INFO]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS]: [0.11224537899943243s] Verification succeeded.
+"############################## rule03 ##############################"
+====> Divide(Divide(A, B), Divide(C, D)) ⇒ Divide(Mul(A, D), Mul(B, C))
+Verifying rule Divide(Divide(A, B), Divide(C, D)) ⇒ Divide(Mul(A, D), Mul(B, C))
+Verifying rule Divide(Divide(A, B), Divide(C, D)) ⇒ Divide(Mul(A, D), Mul(B, C))
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 4
+# filtered conditions: 0
+# filtered accesses: 4
+Inferred bounds: fromList [(rclass,1)]
+[INFO]: Inferred bounds: fromList [(rclass,1)]
+[INFO]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS]: [10.18545472400001s] Verification succeeded.
+"############################## rule04 ##############################"
+====> Divide(A, Divide(B, C)) ⇒ Divide(Mul(A, C), B)
+Verifying rule Divide(A, Divide(B, C)) ⇒ Divide(Mul(A, C), B)
+Verifying rule Divide(A, Divide(B, C)) ⇒ Divide(Mul(A, C), B)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 3
+# filtered conditions: 0
+# filtered accesses: 3
+Inferred bounds: fromList [(rclass,1)]
+[INFO]: Inferred bounds: fromList [(rclass,1)]
+[INFO]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS]: [0.11536248299853469s] Verification succeeded.
+"############################## rule05 ##############################"
+====> Rem(Rem(A, B), B) ⇒ Rem(A, B)
+Verifying rule Rem(Rem(A, B), B) ⇒ Rem(A, B)
+Verifying rule Rem(Rem(A, B), B) ⇒ Rem(A, B)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass,1)]
+[INFO]: Inferred bounds: fromList [(rclass,1)]
+[INFO]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS]: [0.12136286300119536s] Verification succeeded.
+"############################## rule06 ##############################"
+====> Rem(Iota, Const) ⇒ Iota
+Verifying rule Rem(Iota, Const) ⇒ Iota
+Verifying rule Rem(Iota, Const) ⇒ Iota
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 1
+# all accesses: 0
+# filtered conditions: 1
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS]: [0.11933015500108013s] Verification succeeded.
+"############################## rule07 ##############################"
+====> Rem(Add(Iota, Const), Const) ⇒ Rem(Iota, Const)
+Verifying rule Rem(Add(Iota, Const), Const) ⇒ Rem(Iota, Const)
+Verifying rule Rem(Add(Iota, Const), Const) ⇒ Rem(Iota, Const)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 1
+# all accesses: 0
+# filtered conditions: 1
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[FAIL]: [30.15378768499977s] Verification failed with error: user error (  Verification for forall left si exists right si fails due to unexpected solver failureSolvingError "\n*** Data.SBV: Timeout! User specified timeout of 30s exceeded:\n***\n***    Sent      : (check-sat)\n***\n***    Executable: /usr/bin/z3\n***    Options   : -nw -in -smt2\n***\n***    Hint      : Run with 'verbose=True' for further information\n\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at ./Data/SBV/SMT/SMT.hs:889:72 in sbv-11.0-Ljryxsfpa6FFOsHi2Jxq4S:Data.SBV.SMT.SMT\n\n")
+"############################## rule08 ##############################"
+====> Rem(Add(X, Const), Const) ⇒ Rem(X, Const)
+Verifying rule Rem(Add(X, Const), Const) ⇒ Rem(X, Const)
+Verifying rule Rem(Add(X, Const), Const) ⇒ Rem(X, Const)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass,1)]
+[INFO]: Inferred bounds: fromList [(rclass,1)]
+[INFO]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[FAIL]: [30.153416986000593s] Verification failed with error: user error (  Verification for forall left si exists right si fails due to unexpected solver failureSolvingError "\n*** Data.SBV: Timeout! User specified timeout of 30s exceeded:\n***\n***    Sent      : (check-sat)\n***\n***    Executable: /usr/bin/z3\n***    Options   : -nw -in -smt2\n***\n***    Hint      : Run with 'verbose=True' for further information\n\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at ./Data/SBV/SMT/SMT.hs:889:72 in sbv-11.0-Ljryxsfpa6FFOsHi2Jxq4S:Data.SBV.SMT.SMT\n\n")

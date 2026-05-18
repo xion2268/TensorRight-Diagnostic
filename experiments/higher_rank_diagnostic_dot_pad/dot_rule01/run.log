@@ -1,0 +1,404 @@
+"############################## higher_rank_dot_rule01 ##############################"
+====> Dot(Concat(X, Y), Concat(C, D)) ⇒ Reduce(Concat(Broadcast(Dot(X, C)), Broadcast(Dot(Y, D)))
+>>> Int
+Verifying rule Dot(Concat(X, Y), Concat(C, D)) ⇒ Reduce(Concat(Broadcast(Dot(X, C)), Broadcast(Dot(Y, D)))
+Verifying rule Dot(Concat(X, Y), Concat(C, D)) ⇒ Reduce(Concat(Broadcast(Dot(X, C)), Broadcast(Dot(Y, D)))
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 2
+# all accesses: 8
+# filtered conditions: 1
+# filtered accesses: 8
+[BOUND-INFERENCE-END]: elapsed=0.3125762179988669s
+Inferred bounds: fromList [(rclass0,1),(rclass2,2),(rclass1,2)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass2,2),(rclass1,2)]
+[INFO-Int]: Number of bounded verification tasks: 4
+[HIGHER-RANK-PROBE]: requested ranks=[3,4]
+[HIGHER-RANK-PROBE]: additional diagnostic tasks=8
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,3),(rclass2,3),(rclass1,3)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,3),(rclass2,2),(rclass1,2)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,1),(rclass2,3),(rclass1,2)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,1),(rclass2,2),(rclass1,3)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,4),(rclass2,4),(rclass1,4)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,4),(rclass2,2),(rclass1,2)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,1),(rclass2,4),(rclass1,2)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,1),(rclass2,2),(rclass1,4)]
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=9.135458899982041e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.266636899978039e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=4.557945600026869e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=5.039065600067261e-2s
+Model
+  { map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd))] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier dotsi)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier allOne)] -> 1 :: Integer,
+    i[rclass2.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier xs0)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier ys1)] -> 1 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier ys0)] -> 2 :: Integer,
+    i[rclass1.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier ds2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier xs1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier cs2)] -> 1 :: Integer
+  }
+[WARNING]: SI-relation is not bijective. (There exist multiple right SI for a left SI.)
+[WARNING]: SI-relation is not bijective.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=9.042935300021782e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=9.181345900287852e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1)], elapsed=0.4321076689993788s
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,2)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,2)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=5.9986388998368056e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.7561748999432893e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=4.5713654999417486e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=5.419758200150682e-2s
+Model
+  { map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd))] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier dotsi)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier allOne)] -> 1 :: Integer,
+    i[rclass2.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier xs0)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier ys1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 1 (SimpleIdentifier ys1)] -> 1 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier ys0)] -> 2 :: Integer,
+    i[rclass1.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier ds2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 1 (SimpleIdentifier xs1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier xs1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier cs2)] -> 1 :: Integer,
+    i[rclass1.1] -> 0 :: Integer
+  }
+[WARNING]: SI-relation is not bijective. (There exist multiple right SI for a left SI.)
+[WARNING]: SI-relation is not bijective.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=9.321854299923871e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=9.35705779993441e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,2)], elapsed=0.4162742150001577s
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,2),(rclass1,1)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,2),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=5.533617499895627e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.427474399766652e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=4.7244380999472924e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=5.785783100145636e-2s
+Model
+  { i[rclass2.1] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd))] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier dotsi)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 1 (SimpleIdentifier ds2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier allOne)] -> 1 :: Integer,
+    i[rclass2.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier xs0)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier ys1)] -> 1 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier ys0)] -> 2 :: Integer,
+    i[rclass1.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier ds2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier xs1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier cs2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 1 (SimpleIdentifier cs2)] -> 1 :: Integer
+  }
+[WARNING]: SI-relation is not bijective. (There exist multiple right SI for a left SI.)
+[WARNING]: SI-relation is not bijective.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=9.46084349998273e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=9.716474900051253e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,2),(rclass1,1)], elapsed=0.4169043050023902s
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,2),(rclass1,2)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,2),(rclass1,2)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=6.428157800110057e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=6.468274100188864e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=5.380382400107919e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=6.494312199720298e-2s
+Model
+  { i[rclass2.1] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd))] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier dotsi)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 1 (SimpleIdentifier ds2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier allOne)] -> 1 :: Integer,
+    i[rclass2.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier xs0)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier ys1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 1 (SimpleIdentifier ys1)] -> 1 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier ys0)] -> 2 :: Integer,
+    i[rclass1.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier ds2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 1 (SimpleIdentifier xs1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier xs1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier cs2)] -> 1 :: Integer,
+    i[rclass1.1] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 1 (SimpleIdentifier cs2)] -> 1 :: Integer
+  }
+[WARNING]: SI-relation is not bijective. (There exist multiple right SI for a left SI.)
+[WARNING]: SI-relation is not bijective.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=0.10126196399869514s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=0.10684944199965685s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,2),(rclass1,2)], elapsed=0.46748495800056844s
+[TASK-START]: ndim=fromList [(rclass0,3),(rclass2,3),(rclass1,3)]
+Verifying with ndim: fromList [(rclass0,3),(rclass2,3),(rclass1,3)]
+[TASK-FAIL]: ndim=fromList [(rclass0,3),(rclass2,3),(rclass1,3)], elapsed=6.035439982952084e-4s, error=Concat: rclass must have a single axis
+CallStack (from HasCallStack):
+  error, called at src/TensorRight/Internal/DSL/Eval.hs:413:10 in tensor-right-0.1.0.0-2pCnxPbV3LpLiWmyWQFNzN:TensorRight.Internal.DSL.Eval
+[FAIL-Int]: [2.0579615120004746s] Verification failed with error: Concat: rclass must have a single axis
+CallStack (from HasCallStack):
+  error, called at src/TensorRight/Internal/DSL/Eval.hs:413:10 in tensor-right-0.1.0.0-2pCnxPbV3LpLiWmyWQFNzN:TensorRight.Internal.DSL.Eval
+>>> Real
+Verifying rule Dot(Concat(X, Y), Concat(C, D)) ⇒ Reduce(Concat(Broadcast(Dot(X, C)), Broadcast(Dot(Y, D)))
+Verifying rule Dot(Concat(X, Y), Concat(C, D)) ⇒ Reduce(Concat(Broadcast(Dot(X, C)), Broadcast(Dot(Y, D)))
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 2
+# all accesses: 8
+# filtered conditions: 1
+# filtered accesses: 8
+[BOUND-INFERENCE-END]: elapsed=0.22441254899968044s
+Inferred bounds: fromList [(rclass0,1),(rclass2,2),(rclass1,2)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass2,2),(rclass1,2)]
+[INFO-Real]: Number of bounded verification tasks: 4
+[HIGHER-RANK-PROBE]: requested ranks=[3,4]
+[HIGHER-RANK-PROBE]: additional diagnostic tasks=8
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,3),(rclass2,3),(rclass1,3)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,3),(rclass2,2),(rclass1,2)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,1),(rclass2,3),(rclass1,2)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,1),(rclass2,2),(rclass1,3)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,4),(rclass2,4),(rclass1,4)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,4),(rclass2,2),(rclass1,2)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,1),(rclass2,4),(rclass1,2)]
+[HIGHER-RANK-PROBE-NDIM]: fromList [(rclass0,1),(rclass2,2),(rclass1,4)]
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=5.075609399864334e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.233079900062876e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=4.185487999711768e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=4.946929599827854e-2s
+Model
+  { map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd))] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier dotsi)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier allOne)] -> 1 :: Integer,
+    i[rclass2.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier xs0)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier ys1)] -> 1 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier ys0)] -> 2 :: Integer,
+    i[rclass1.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier ds2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier xs1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier cs2)] -> 1 :: Integer
+  }
+[WARNING]: SI-relation is not bijective. (There exist multiple right SI for a left SI.)
+[WARNING]: SI-relation is not bijective.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=0.10016745900065871s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=0.10088674599683145s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1)], elapsed=0.4048887079989072s
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,2)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,2)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=5.784493300234317e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.7742362001590664e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=4.660889500155463e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=5.421130700051435e-2s
+Model
+  { map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd))] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier dotsi)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier allOne)] -> 1 :: Integer,
+    i[rclass2.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier xs0)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier ys1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 1 (SimpleIdentifier ys1)] -> 1 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier ys0)] -> 2 :: Integer,
+    i[rclass1.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier ds2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 1 (SimpleIdentifier xs1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier xs1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier cs2)] -> 1 :: Integer,
+    i[rclass1.1] -> 0 :: Integer
+  }
+[WARNING]: SI-relation is not bijective. (There exist multiple right SI for a left SI.)
+[WARNING]: SI-relation is not bijective.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=9.442201100318925e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=9.344475100078853e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,2)], elapsed=0.4164887280021503s
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,2),(rclass1,1)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,2),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=5.827085400233045e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.571813799906522e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=4.556705499999225e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=5.5777562000002945e-2s
+Model
+  { i[rclass2.1] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd))] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier dotsi)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 1 (SimpleIdentifier ds2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier allOne)] -> 1 :: Integer,
+    i[rclass2.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier xs0)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier ys1)] -> 1 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier ys0)] -> 2 :: Integer,
+    i[rclass1.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier ds2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier xs1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier cs2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 1 (SimpleIdentifier cs2)] -> 1 :: Integer
+  }
+[WARNING]: SI-relation is not bijective. (There exist multiple right SI for a left SI.)
+[WARNING]: SI-relation is not bijective.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=0.11183361300209071s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=0.11466209599893773s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,2),(rclass1,1)], elapsed=0.4527179460019397s
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,2),(rclass1,2)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,2),(rclass1,2)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=6.604951600093045e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=6.80783000025258e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=5.481181600043783e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=6.29906820031465e-2s
+Model
+  { i[rclass2.1] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier siyd))] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier dotsi)] -> 0 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 1 (SimpleIdentifier ds2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier allOne)] -> 1 :: Integer,
+    i[rclass2.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier xs0)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier ys1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 1 (SimpleIdentifier ys1)] -> 1 :: Integer,
+    map:[fresh rhs (SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier ys0)] -> 2 :: Integer,
+    i[rclass1.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier ds2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sixc)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 1 (SimpleIdentifier xs1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier xs1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sir)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier cs2)] -> 1 :: Integer,
+    i[rclass1.1] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 1 (SimpleIdentifier cs2)] -> 1 :: Integer
+  }
+[WARNING]: SI-relation is not bijective. (There exist multiple right SI for a left SI.)
+[WARNING]: SI-relation is not bijective.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=0.10588970099706785s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=0.10558334000234026s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,2),(rclass1,2)], elapsed=0.4741093209995597s
+[TASK-START]: ndim=fromList [(rclass0,3),(rclass2,3),(rclass1,3)]
+Verifying with ndim: fromList [(rclass0,3),(rclass2,3),(rclass1,3)]
+[TASK-FAIL]: ndim=fromList [(rclass0,3),(rclass2,3),(rclass1,3)], elapsed=4.575610000756569e-4s, error=Concat: rclass must have a single axis
+CallStack (from HasCallStack):
+  error, called at src/TensorRight/Internal/DSL/Eval.hs:413:10 in tensor-right-0.1.0.0-2pCnxPbV3LpLiWmyWQFNzN:TensorRight.Internal.DSL.Eval
+[FAIL-Real]: [1.9777643530032947s] Verification failed with error: Concat: rclass must have a single axis
+CallStack (from HasCallStack):
+  error, called at src/TensorRight/Internal/DSL/Eval.hs:413:10 in tensor-right-0.1.0.0-2pCnxPbV3LpLiWmyWQFNzN:TensorRight.Internal.DSL.Eval
+>>> Overall
+[FAIL-Overall]: [4.035725865003769s] Verification failed with error: Concat: rclass must have a single axis
+CallStack (from HasCallStack):
+  error, called at src/TensorRight/Internal/DSL/Eval.hs:413:10 in tensor-right-0.1.0.0-2pCnxPbV3LpLiWmyWQFNzN:TensorRight.Internal.DSL.Eval

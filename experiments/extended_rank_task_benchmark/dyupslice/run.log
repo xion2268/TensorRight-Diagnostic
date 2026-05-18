@@ -1,0 +1,374 @@
+"############################## rule01 ##############################"
+====> Add(A, DynamicUpdateSlice(Broadcast(0), B) ⇒ DynamicUpdateSlice(A,...)
+>>> Int
+Verifying rule Add(A, DynamicUpdateSlice(Broadcast(0), B) ⇒ DynamicUpdateSlice(A,...)
+Verifying rule Add(A, DynamicUpdateSlice(Broadcast(0), B) ⇒ DynamicUpdateSlice(A,...)
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 1
+# all accesses: 3
+# filtered conditions: 1
+# filtered accesses: 2
+[BOUND-INFERENCE-END]: elapsed=9.38988000016252e-2s
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.8086068999982672e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=4.868654200254241e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=4.101998199985246e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.12566853899988928s
+[SUCCESS-Int]: [0.2233267599985993s] Verification succeeded.
+>>> Real
+Verifying rule Add(A, DynamicUpdateSlice(Broadcast(0), B) ⇒ DynamicUpdateSlice(A,...)
+Verifying rule Add(A, DynamicUpdateSlice(Broadcast(0), B) ⇒ DynamicUpdateSlice(A,...)
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 1
+# all accesses: 3
+# filtered conditions: 1
+# filtered accesses: 2
+[BOUND-INFERENCE-END]: elapsed=4.0968321001855657e-2s
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.8833786000177497e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=4.417128799832426e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=4.085866999957943e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.1166105999982392s
+[SUCCESS-Real]: [0.15915943700019852s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.3824861969987978s] Verification succeeded.
+"############################## rule02 ##############################"
+====> DynamicUpdateSlice(Broadcast(Const),A,...) ⇒ Pad(
+>>> Bool
+Verifying rule DynamicUpdateSlice(Broadcast(Const),A,...) ⇒ Pad(
+Verifying rule DynamicUpdateSlice(Broadcast(Const),A,...) ⇒ Pad(
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 2
+# all accesses: 2
+# filtered conditions: 2
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=0.12911375499970745s
+Inferred bounds: fromList [(rclass,2)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass,2)]
+[INFO-Bool]: Number of bounded verification tasks: 2
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=6.451648399888654e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=6.361912400097935e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=5.6961992999276845e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.1876948560020537s
+[TASK-START]: ndim=fromList [(rclass,2)]
+Verifying with ndim: fromList [(rclass,2)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=0.1472818410002219s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=0.1027666189984302s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=9.484042799886083e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,2)], elapsed=0.34800952300065546s
+[SUCCESS-Bool]: [0.6667479759998969s] Verification succeeded.
+>>> Int
+Verifying rule DynamicUpdateSlice(Broadcast(Const),A,...) ⇒ Pad(
+Verifying rule DynamicUpdateSlice(Broadcast(Const),A,...) ⇒ Pad(
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 2
+# all accesses: 2
+# filtered conditions: 2
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=0.12337008900067303s
+Inferred bounds: fromList [(rclass,2)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,2)]
+[INFO-Int]: Number of bounded verification tasks: 2
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=6.32527250018029e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=6.200033099958091e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=5.604844399931608e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.1839318579986866s
+[TASK-START]: ndim=fromList [(rclass,2)]
+Verifying with ndim: fromList [(rclass,2)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=0.10532820199659909s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=0.10596133500075666s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=9.282788800192066e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,2)], elapsed=0.3071774780000851s
+[SUCCESS-Int]: [0.6160591409970948s] Verification succeeded.
+>>> Real
+Verifying rule DynamicUpdateSlice(Broadcast(Const),A,...) ⇒ Pad(
+Verifying rule DynamicUpdateSlice(Broadcast(Const),A,...) ⇒ Pad(
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 2
+# all accesses: 2
+# filtered conditions: 2
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=0.12095805799981463s
+Inferred bounds: fromList [(rclass,2)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,2)]
+[INFO-Real]: Number of bounded verification tasks: 2
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=6.557229399913922e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=6.0863681999762775e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=5.4823784998006886e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.18410197400226025s
+[TASK-START]: ndim=fromList [(rclass,2)]
+Verifying with ndim: fromList [(rclass,2)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=0.11157089399785036s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=0.10152819699942484s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=9.393348199955653e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,2)], elapsed=0.31014454799878877s
+[SUCCESS-Real]: [0.6171567900018999s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [1.8999639069988916s] Verification succeeded.
+"############################## rule03 ##############################"
+====> DynamicUpdateSlice(A, B, 0) ⇒ B
+>>> Bool
+Verifying rule DynamicUpdateSlice(A, B, 0) ⇒ B
+Verifying rule DynamicUpdateSlice(A, B, 0) ⇒ B
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 1
+# all accesses: 3
+# filtered conditions: 1
+# filtered accesses: 2
+[BOUND-INFERENCE-END]: elapsed=3.608246899966616e-2s
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=3.7838936998014105e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=3.5446175999823026e-2s
+  Pre-condition rules out all valid inputs (Or the rule is symbolically invalid).
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.602905699881376e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.11185010100234649s
+[SUCCESS-Bool]: [0.1493540759984171s] Verification succeeded.
+>>> Int
+Verifying rule DynamicUpdateSlice(A, B, 0) ⇒ B
+Verifying rule DynamicUpdateSlice(A, B, 0) ⇒ B
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 1
+# all accesses: 3
+# filtered conditions: 1
+# filtered accesses: 2
+[BOUND-INFERENCE-END]: elapsed=3.5105710001516854e-2s
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=3.826379900056054e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=3.449126100167632e-2s
+  Pre-condition rules out all valid inputs (Or the rule is symbolically invalid).
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.602108599807252e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.11138922299869591s
+[SUCCESS-Int]: [0.1482265049999114s] Verification succeeded.
+>>> Real
+Verifying rule DynamicUpdateSlice(A, B, 0) ⇒ B
+Verifying rule DynamicUpdateSlice(A, B, 0) ⇒ B
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 1
+# all accesses: 3
+# filtered conditions: 1
+# filtered accesses: 2
+[BOUND-INFERENCE-END]: elapsed=3.585373600071762e-2s
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=3.880181400018046e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=3.484662299888441e-2s
+  Pre-condition rules out all valid inputs (Or the rule is symbolically invalid).
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.536744299708516e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.11159359399971436s
+[SUCCESS-Real]: [0.1488881080003921s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.4464686889987206s] Verification succeeded.
+"############################## rule04 ##############################"
+====> DynamicUpdateSlice(A, DynamicUpdateSlice(DynamicSlice(A, ...), B, ...), ...)) ⇒ DynamicUpdateSlice(A, B, ...)
+>>> Bool
+Verifying rule DynamicUpdateSlice(A, DynamicUpdateSlice(DynamicSlice(A, ...), B, ...), ...)) ⇒ DynamicUpdateSlice(A, B, ...)
+Verifying rule DynamicUpdateSlice(A, DynamicUpdateSlice(DynamicSlice(A, ...), B, ...), ...)) ⇒ DynamicUpdateSlice(A, B, ...)
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 3
+# all accesses: 4
+# filtered conditions: 2
+# filtered accesses: 2
+[BOUND-INFERENCE-END]: elapsed=0.23635649100106093s
+Inferred bounds: fromList [(rclass,2)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass,2)]
+[INFO-Bool]: Number of bounded verification tasks: 2
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=5.004162299883319e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=4.979875099888886e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=4.6366939997824375e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.14912007699967944s
+[TASK-START]: ndim=fromList [(rclass,2)]
+Verifying with ndim: fromList [(rclass,2)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=7.087836499704281e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=7.188205999773345e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=6.330183099998976e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,2)], elapsed=0.20904701199833653s
+[SUCCESS-Bool]: [0.5962922219987377s] Verification succeeded.
+>>> Int
+Verifying rule DynamicUpdateSlice(A, DynamicUpdateSlice(DynamicSlice(A, ...), B, ...), ...)) ⇒ DynamicUpdateSlice(A, B, ...)
+Verifying rule DynamicUpdateSlice(A, DynamicUpdateSlice(DynamicSlice(A, ...), B, ...), ...)) ⇒ DynamicUpdateSlice(A, B, ...)
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 3
+# all accesses: 4
+# filtered conditions: 2
+# filtered accesses: 2
+[BOUND-INFERENCE-END]: elapsed=0.22757502600143198s
+Inferred bounds: fromList [(rclass,2)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,2)]
+[INFO-Int]: Number of bounded verification tasks: 2
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=4.966749800223624e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.103743700237828e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=4.730574899804196e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.15082333700047457s
+[TASK-START]: ndim=fromList [(rclass,2)]
+Verifying with ndim: fromList [(rclass,2)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=7.63552329990489e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=6.91909859997395e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=6.656824899982894e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,2)], elapsed=0.21489675600241753s
+[SUCCESS-Int]: [0.5948463929998979s] Verification succeeded.
+>>> Real
+Verifying rule DynamicUpdateSlice(A, DynamicUpdateSlice(DynamicSlice(A, ...), B, ...), ...)) ⇒ DynamicUpdateSlice(A, B, ...)
+Verifying rule DynamicUpdateSlice(A, DynamicUpdateSlice(DynamicSlice(A, ...), B, ...), ...)) ⇒ DynamicUpdateSlice(A, B, ...)
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 3
+# all accesses: 4
+# filtered conditions: 2
+# filtered accesses: 2
+[BOUND-INFERENCE-END]: elapsed=0.22611758800121606s
+Inferred bounds: fromList [(rclass,2)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,2)]
+[INFO-Real]: Number of bounded verification tasks: 2
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=5.016708499897504e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=4.90309939996223e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=4.6975181001471356e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.14888481899834005s
+[TASK-START]: ndim=fromList [(rclass,2)]
+Verifying with ndim: fromList [(rclass,2)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=6.964560900087235e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=7.207823800126789e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=6.317235800088383e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,2)], elapsed=0.20776119799847947s
+[SUCCESS-Real]: [0.5845762329990976s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [1.7757148479977332s] Verification succeeded.

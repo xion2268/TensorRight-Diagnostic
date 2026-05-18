@@ -1,0 +1,12 @@
+Wrote /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/final_required_rerun_outputs/20260516_210112/full_batch_poly/analysis/category_summary_corrected_poly.csv
+Wrote /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/final_required_rerun_outputs/20260516_210112/full_batch_poly/analysis/failure_rules_corrected_poly.csv (2 failed rules)
+Wrote /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/final_required_rerun_outputs/20260516_210112/full_batch_poly/analysis/warning_rules_corrected_poly.csv (5 warning rules)
+Wrote /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/final_required_rerun_outputs/20260516_210112/full_batch_poly/analysis/slow_rules_corrected_poly.csv (top 15 slow rules)
+Wrote /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/final_required_rerun_outputs/20260516_210112/full_batch_poly/analysis/status_counts_corrected_poly.csv
+Wrote /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/final_required_rerun_outputs/20260516_210112/full_batch_poly/analysis/full_batch_corrected_poly_summary.md
+
+Status summary:
+  failed: 2
+  success: 112
+  success_with_warning: 4
+  unknown: 1

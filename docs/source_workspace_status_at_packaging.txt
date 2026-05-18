@@ -1,0 +1,9 @@
+ M src/TensorRight/Internal/Core/Verify.hs
+ M src/TensorRight/Internal/DSL/Verify.hs
+?? README_instrumented_timing_pipeline.md
+?? TensorRight.zip
+?? batch_experiments/
+?? final_required_rerun_bundle/
+?? final_required_rerun_outputs/
+?? project_timing_backups/
+?? tensorright_timing_bundle/

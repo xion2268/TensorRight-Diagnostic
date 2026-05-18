@@ -1,0 +1,3 @@
+Command exited with non-zero status 124
+WALL_SECONDS=885.76
+MAX_RSS_KB=471912

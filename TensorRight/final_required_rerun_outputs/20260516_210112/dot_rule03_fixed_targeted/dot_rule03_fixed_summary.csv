@@ -1,0 +1,2 @@
+rule_name,status,has_warning,runtime_sec,failure_type,message_excerpt
+"Dot(A,Dot(B,C)) ⇒ Dot(Dot(A,B),C)",success,no,1.2638616059994092,,[SUCCESS-Overall]: [1.2638616059994092s] Verification succeeded.

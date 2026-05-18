@@ -1,0 +1,37 @@
+variant,event,stage,elapsed_sec
+D0,START,"precondition-weakest-check
+[STAGE-END]: precondition-weakest-check",7.435803599946667e-2
+D0,START,"precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check",0.12317868500031182
+D0,START,"main-left-to-right-check
+[STAGE-END]: main-left-to-right-check",9.504716999799712e-2
+D0,START,"precondition-weakest-check
+[STAGE-END]: precondition-weakest-check",7.079482799963444e-2
+D0,START,"precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check",0.10603423500288045
+D0,START,"main-left-to-right-check
+[STAGE-END]: main-left-to-right-check",9.457195499999216e-2
+D0,START,"precondition-weakest-check
+[STAGE-END]: precondition-weakest-check",0.10747112500030198
+D0,START,"precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check",0.10882974999913131
+D0,START,"main-left-to-right-check
+[STAGE-END]: main-left-to-right-check",9.742366100181243e-2
+D1,START,"precondition-weakest-check
+[STAGE-END]: precondition-weakest-check",7.47601829971245e-2
+D1,START,"precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check",0.10737716500079841
+D1,START,"main-left-to-right-check
+[STAGE-END]: main-left-to-right-check",9.726143499938189e-2
+D1,START,"precondition-weakest-check
+[STAGE-END]: precondition-weakest-check",6.432208199839806e-2
+D1,START,"precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check",0.11858145500082173
+D1,START,"main-left-to-right-check
+[STAGE-END]: main-left-to-right-check",9.292264499890734e-2
+D1,START,"precondition-weakest-check
+[STAGE-END]: precondition-weakest-check",0.10445708000042941
+D1,START,"precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check",0.11950945599892293
+D1,START,"main-left-to-right-check
+[STAGE-END]: main-left-to-right-check",9.194174499862129e-2

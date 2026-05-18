@@ -1,0 +1,4 @@
+-rwxrwxrwx 1 danda danda 2.7K May 16 13:06 /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/experiments/phase2A_cvc5_transcripts/F3_dot_rule/F3_dot_rule_transcript.smt2
+-rwxrwxrwx 1 danda danda 1.6K May 16 13:05 /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/experiments/phase2A_cvc5_transcripts/F4_exp_rule/F4_exp_rule_transcript.smt2
+-rwxrwxrwx 1 danda danda 2.3K May 16 13:06 /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/experiments/phase2A_cvc5_transcripts/F5_slice_pad_rule/F5_slice_pad_rule_transcript.smt2
+-rwxrwxrwx 1 danda danda 2.6K May 16 13:06 /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/experiments/phase2A_cvc5_transcripts/F6_slice_reverse_rule/F6_slice_reverse_rule_transcript.smt2

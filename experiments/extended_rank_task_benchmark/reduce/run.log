@@ -1,0 +1,690 @@
+"############################## rule01 ##############################"
+====> Mul(Reduce(X), Reduce(Y)) ⇒ Reduce(Mul(Broadcast(X), Broadcast(Y)))
+>>> Int
+Verifying rule Mul(Reduce(X), Reduce(Y)) ⇒ Reduce(Mul(Broadcast(X), Broadcast(Y)))
+Verifying rule Mul(Reduce(X), Reduce(Y)) ⇒ Reduce(Mul(Broadcast(X), Broadcast(Y)))
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 4
+# filtered conditions: 0
+# filtered accesses: 2
+[BOUND-INFERENCE-END]: elapsed=0.1338573289976921s
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass1,1)]
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.8469888999097748e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=4.7444548003113596e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=3.8516958000400336e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=3.7414302001707256e-2s
+[STAGE-START]: si-accessibility-left-check
+[STAGE-END]: si-accessibility-left-check, elapsed=3.934092000054079e-2s
+[STAGE-START]: si-accessibility-right-check
+[STAGE-END]: si-accessibility-right-check, elapsed=3.712085500228568e-2s
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.8873153000167804e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=3.942475100120646e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass1,1)], elapsed=0.31794997899851296s
+[SUCCESS-Int]: [0.45603672500146786s] Verification succeeded.
+>>> Real
+Verifying rule Mul(Reduce(X), Reduce(Y)) ⇒ Reduce(Mul(Broadcast(X), Broadcast(Y)))
+Verifying rule Mul(Reduce(X), Reduce(Y)) ⇒ Reduce(Mul(Broadcast(X), Broadcast(Y)))
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 4
+# filtered conditions: 0
+# filtered accesses: 2
+[BOUND-INFERENCE-END]: elapsed=7.274504499946488e-2s
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass1,1)]
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.8722600000037346e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=3.996019199985312e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=3.535547999854316e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=3.647112000180641e-2s
+[STAGE-START]: si-accessibility-left-check
+[STAGE-END]: si-accessibility-left-check, elapsed=3.4968183001183206e-2s
+[STAGE-START]: si-accessibility-right-check
+[STAGE-END]: si-accessibility-right-check, elapsed=3.570371799651184e-2s
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.751367400036543e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=3.818758199849981e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass1,1)], elapsed=0.2917410939990077s
+[SUCCESS-Real]: [0.36601968700051657s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.8220564120019844s] Verification succeeded.
+"############################## rule02 ##############################"
+====> Reduce(Concat(Reduce(X), Reduce(Y))) ⇒ Reduce(Concat(X,Y))
+>>> Int
+Verifying rule Reduce(Concat(Reduce(X), Reduce(Y))) ⇒ Reduce(Concat(X,Y))
+Verifying rule Reduce(Concat(Reduce(X), Reduce(Y))) ⇒ Reduce(Concat(X,Y))
+Verifying with ndim: fromList [(otherRClass,1),(concatRClass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 2
+# all accesses: 4
+# filtered conditions: 1
+# filtered accesses: 4
+[BOUND-INFERENCE-END]: elapsed=0.18949436899856664s
+Inferred bounds: fromList [(otherRClass,2),(concatRClass,1)]
+[INFO-Int]: Inferred bounds: fromList [(otherRClass,2),(concatRClass,1)]
+[INFO-Int]: Number of bounded verification tasks: 2
+[TASK-START]: ndim=fromList [(otherRClass,1),(concatRClass,1)]
+Verifying with ndim: fromList [(otherRClass,1),(concatRClass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=5.318374100170331e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.217112399986945e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=5.689169000106631e-2s
+Model
+  { map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerY)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier singletonConcat)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier otherRClass) 0 (SimpleIdentifier otherSize)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier rhsSI)] -> 0 :: Integer,
+    map:[fresh lhs (SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerY))] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIOuter)] -> 0 :: Integer,
+    map:[fresh lhs (SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIOuter))] -> 0 :: Integer,
+    map:[fresh lhs (SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerX))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier concatSize1)] -> 2 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier concatSize0)] -> 1 :: Integer,
+    i[otherRClass.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerX)] -> 0 :: Integer
+  }
+[WARNING]: SI-relation is not bijective. (There exist multiple left SI for a right SI.)
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=4.434136500276509e-2s
+[WARNING]: SI-relation is not bijective.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=4.880021799908718e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=5.112755200025276e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(otherRClass,1),(concatRClass,1)], elapsed=0.31495098800223786s
+[TASK-START]: ndim=fromList [(otherRClass,2),(concatRClass,1)]
+Verifying with ndim: fromList [(otherRClass,2),(concatRClass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=5.789066500074114e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.671183199956431e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=5.934405899824924e-2s
+Model
+  { i[otherRClass.1] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerY)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier singletonConcat)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier otherRClass) 0 (SimpleIdentifier otherSize)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier rhsSI)] -> 0 :: Integer,
+    map:[fresh lhs (SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerY))] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIOuter)] -> 0 :: Integer,
+    map:[fresh lhs (SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIOuter))] -> 0 :: Integer,
+    map:[fresh lhs (SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerX))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier concatSize1)] -> 2 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier concatSize0)] -> 1 :: Integer,
+    i[otherRClass.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier otherRClass) 1 (SimpleIdentifier otherSize)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerX)] -> 0 :: Integer
+  }
+[WARNING]: SI-relation is not bijective. (There exist multiple left SI for a right SI.)
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=4.925804600134143e-2s
+[WARNING]: SI-relation is not bijective.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=5.8124963001318974e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=5.3521408000960946e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(otherRClass,2),(concatRClass,1)], elapsed=0.3432344799985003s
+[SUCCESS-Int]: [0.849472607998905s] Verification succeeded.
+>>> Real
+Verifying rule Reduce(Concat(Reduce(X), Reduce(Y))) ⇒ Reduce(Concat(X,Y))
+Verifying rule Reduce(Concat(Reduce(X), Reduce(Y))) ⇒ Reduce(Concat(X,Y))
+Verifying with ndim: fromList [(otherRClass,1),(concatRClass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 2
+# all accesses: 4
+# filtered conditions: 1
+# filtered accesses: 4
+[BOUND-INFERENCE-END]: elapsed=0.1461523660000239s
+Inferred bounds: fromList [(otherRClass,2),(concatRClass,1)]
+[INFO-Real]: Inferred bounds: fromList [(otherRClass,2),(concatRClass,1)]
+[INFO-Real]: Number of bounded verification tasks: 2
+[TASK-START]: ndim=fromList [(otherRClass,1),(concatRClass,1)]
+Verifying with ndim: fromList [(otherRClass,1),(concatRClass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=5.154837299778592e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.0339727000391576e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=5.4922612998780096e-2s
+Model
+  { map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerY)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier singletonConcat)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier otherRClass) 0 (SimpleIdentifier otherSize)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier rhsSI)] -> 0 :: Integer,
+    map:[fresh lhs (SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerY))] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIOuter)] -> 0 :: Integer,
+    map:[fresh lhs (SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIOuter))] -> 0 :: Integer,
+    map:[fresh lhs (SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerX))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier concatSize1)] -> 2 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier concatSize0)] -> 1 :: Integer,
+    i[otherRClass.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerX)] -> 0 :: Integer
+  }
+[WARNING]: SI-relation is not bijective. (There exist multiple left SI for a right SI.)
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=4.5218390001537045e-2s
+[WARNING]: SI-relation is not bijective.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=4.921240100156865e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=5.193000999861397e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(otherRClass,1),(concatRClass,1)], elapsed=0.31105672099874937s
+[TASK-START]: ndim=fromList [(otherRClass,2),(concatRClass,1)]
+Verifying with ndim: fromList [(otherRClass,2),(concatRClass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=5.588224600069225e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.498434500259464e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=5.705152299924521e-2s
+Model
+  { i[otherRClass.1] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerY)] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier singletonConcat)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier otherRClass) 0 (SimpleIdentifier otherSize)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier rhsSI)] -> 0 :: Integer,
+    map:[fresh lhs (SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerY))] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIOuter)] -> 0 :: Integer,
+    map:[fresh lhs (SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIOuter))] -> 0 :: Integer,
+    map:[fresh lhs (SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerX))] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier concatSize1)] -> 2 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier concatSize0)] -> 1 :: Integer,
+    i[otherRClass.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier otherRClass) 1 (SimpleIdentifier otherSize)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier concatRClass) 0 (SimpleIdentifier lhsSIInnerX)] -> 0 :: Integer
+  }
+[WARNING]: SI-relation is not bijective. (There exist multiple left SI for a right SI.)
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=4.868850799903157e-2s
+[WARNING]: SI-relation is not bijective.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=5.38622200001555e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=5.573598299815785e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(otherRClass,2),(concatRClass,1)], elapsed=0.3369717789973947s
+[SUCCESS-Real]: [0.7959440869999526s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [1.6454166949988576s] Verification succeeded.
+"############################## rule03 ##############################"
+====> Const * Reduce(X) ⇒ Reduce(Const * X)
+>>> Int
+Verifying rule Const * Reduce(X) ⇒ Reduce(Const * X)
+Verifying rule Const * Reduce(X) ⇒ Reduce(Const * X)
+Verifying with ndim: fromList [(reductionRClass,1),(rclass1,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=3.467816999909701e-2s
+Inferred bounds: fromList [(reductionRClass,1),(rclass1,1)]
+[INFO-Int]: Inferred bounds: fromList [(reductionRClass,1),(rclass1,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(reductionRClass,1),(rclass1,1)]
+Verifying with ndim: fromList [(reductionRClass,1),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.7607552998233587e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=3.821651699763606e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=3.3562434000486974e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=3.410246600105893e-2s
+[STAGE-START]: si-accessibility-left-check
+[STAGE-END]: si-accessibility-left-check, elapsed=3.328063499793643e-2s
+[STAGE-START]: si-accessibility-right-check
+[STAGE-END]: si-accessibility-right-check, elapsed=3.202063500066288e-2s
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.656136399877141e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=3.511036499912734e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(reductionRClass,1),(rclass1,1)], elapsed=0.27550042800066876s
+[SUCCESS-Int]: [0.3115432190024876s] Verification succeeded.
+>>> Real
+Verifying rule Const * Reduce(X) ⇒ Reduce(Const * X)
+Verifying rule Const * Reduce(X) ⇒ Reduce(Const * X)
+Verifying with ndim: fromList [(reductionRClass,1),(rclass1,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=3.438571800143109e-2s
+Inferred bounds: fromList [(reductionRClass,1),(rclass1,1)]
+[INFO-Real]: Inferred bounds: fromList [(reductionRClass,1),(rclass1,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(reductionRClass,1),(rclass1,1)]
+Verifying with ndim: fromList [(reductionRClass,1),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.705742900070618e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=3.8222700997721404e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=3.3967031002248405e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=3.319039599955431e-2s
+[STAGE-START]: si-accessibility-left-check
+[STAGE-END]: si-accessibility-left-check, elapsed=3.3132856002339395e-2s
+[STAGE-START]: si-accessibility-right-check
+[STAGE-END]: si-accessibility-right-check, elapsed=3.740830999959144e-2s
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.502847100025974e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=3.469051600040984e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(reductionRClass,1),(rclass1,1)], elapsed=0.2772320039985061s
+[SUCCESS-Real]: [0.31304466599976877s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.6245878850022564s] Verification succeeded.
+"############################## rule04 ##############################"
+====> Reduce(Relabel(X)) ⇒ Relabel(Reduce(X))
+>>> Int
+Verifying rule Reduce(Relabel(X)) ⇒ Relabel(Reduce(X))
+Verifying rule Reduce(Relabel(X)) ⇒ Relabel(Reduce(X))
+Verifying with ndim: fromList [(reductionRClass,1),(nonReductionRClass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=3.4307896999962395e-2s
+Inferred bounds: fromList [(reductionRClass,1),(nonReductionRClass,1)]
+[INFO-Int]: Inferred bounds: fromList [(reductionRClass,1),(nonReductionRClass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(reductionRClass,1),(nonReductionRClass,1)]
+Verifying with ndim: fromList [(reductionRClass,1),(nonReductionRClass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.7103166001325008e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=3.704975700020441e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=3.317059999972116e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=3.385914899990894e-2s
+[STAGE-START]: si-accessibility-left-check
+[STAGE-END]: si-accessibility-left-check, elapsed=3.303462599797058e-2s
+[STAGE-START]: si-accessibility-right-check
+[STAGE-END]: si-accessibility-right-check, elapsed=3.285849899839377e-2s
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.5664672999701e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=3.650275799736846e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(reductionRClass,1),(nonReductionRClass,1)], elapsed=0.2744636930001434s
+[SUCCESS-Int]: [0.3101833640030236s] Verification succeeded.
+>>> Real
+Verifying rule Reduce(Relabel(X)) ⇒ Relabel(Reduce(X))
+Verifying rule Reduce(Relabel(X)) ⇒ Relabel(Reduce(X))
+Verifying with ndim: fromList [(reductionRClass,1),(nonReductionRClass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=3.4917882996523986e-2s
+Inferred bounds: fromList [(reductionRClass,1),(nonReductionRClass,1)]
+[INFO-Real]: Inferred bounds: fromList [(reductionRClass,1),(nonReductionRClass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(reductionRClass,1),(nonReductionRClass,1)]
+Verifying with ndim: fromList [(reductionRClass,1),(nonReductionRClass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.7251037001406075e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=3.796757900272496e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=3.3786432999477256e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=3.4330537000641925e-2s
+[STAGE-START]: si-accessibility-left-check
+[STAGE-END]: si-accessibility-left-check, elapsed=3.2304579999618e-2s
+[STAGE-START]: si-accessibility-right-check
+[STAGE-END]: si-accessibility-right-check, elapsed=3.232270200169296e-2s
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.486227600296843e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=3.565735899974243e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(reductionRClass,1),(nonReductionRClass,1)], elapsed=0.2740605899998627s
+[SUCCESS-Real]: [0.3105810320012097s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.6207643960042333s] Verification succeeded.
+"############################## rule05 ##############################"
+====> Reduce(Reduce(X)) ⇒ Reduce(X)
+>>> Int
+Verifying rule Reduce(Reduce(X)) ⇒ Reduce(X)
+Verifying rule Reduce(Reduce(X)) ⇒ Reduce(X)
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=0.24839115400027367s
+Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.718598199862754e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=4.179482000108692e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=3.814219299965771e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=3.85022160007793e-2s
+[STAGE-START]: si-accessibility-left-check
+[STAGE-END]: si-accessibility-left-check, elapsed=4.092245699939667e-2s
+[STAGE-START]: si-accessibility-right-check
+[STAGE-END]: si-accessibility-right-check, elapsed=3.3881539002322825e-2s
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.887915299856104e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=4.003048999948078e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1)], elapsed=0.3045430180027324s
+[SUCCESS-Int]: [0.5544943369968678s] Verification succeeded.
+>>> Real
+Verifying rule Reduce(Reduce(X)) ⇒ Reduce(X)
+Verifying rule Reduce(Reduce(X)) ⇒ Reduce(X)
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=0.23961503700047615s
+Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.70174750003207e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=4.1894138001225656e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=3.7805580999702215e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=4.008349099967745e-2s
+[STAGE-START]: si-accessibility-left-check
+[STAGE-END]: si-accessibility-left-check, elapsed=3.736331399704795e-2s
+[STAGE-START]: si-accessibility-right-check
+[STAGE-END]: si-accessibility-right-check, elapsed=3.526128899829928e-2s
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.975571299815783e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=4.0131689998816e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1)], elapsed=0.3042674559983425s
+[SUCCESS-Real]: [0.545808238999598s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [1.1003025759964657s] Verification succeeded.
+"############################## rule06 ##############################"
+====> Reduce(Dot(X,Y)) ⇒ Dot(X,Y)
+>>> Int
+Verifying rule Reduce(Dot(X,Y)) ⇒ Dot(X,Y)
+Verifying rule Reduce(Dot(X,Y)) ⇒ Dot(X,Y)
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 4
+# filtered conditions: 0
+# filtered accesses: 2
+[BOUND-INFERENCE-END]: elapsed=1.0843787789999624s
+Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.772206100053154e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.162429000120028e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=4.313853100029519e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=4.414883799836389e-2s
+[STAGE-START]: si-accessibility-left-check
+[STAGE-END]: si-accessibility-left-check, elapsed=4.242226900169044e-2s
+[STAGE-START]: si-accessibility-right-check
+[STAGE-END]: si-accessibility-right-check, elapsed=4.449208699952578e-2s
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=4.6894913000869565e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=4.782993700064253e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)], elapsed=0.3535875899979146s
+[SUCCESS-Int]: [1.439689508999436s] Verification succeeded.
+>>> Real
+Verifying rule Reduce(Dot(X,Y)) ⇒ Dot(X,Y)
+Verifying rule Reduce(Dot(X,Y)) ⇒ Dot(X,Y)
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 4
+# filtered conditions: 0
+# filtered accesses: 2
+[BOUND-INFERENCE-END]: elapsed=1.0808234629985236s
+Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.7423558000009507e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.042294899976696e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=4.4093718999647535e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=4.323168200062355e-2s
+[STAGE-START]: si-accessibility-left-check
+[STAGE-END]: si-accessibility-left-check, elapsed=4.519827699914458e-2s
+[STAGE-START]: si-accessibility-right-check
+[STAGE-END]: si-accessibility-right-check, elapsed=4.319448499882128e-2s
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=4.693161999966833e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=4.931791600029101e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)], elapsed=0.35502214599910076s
+[SUCCESS-Real]: [1.4376773180010787s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [2.8773668270005146s] Verification succeeded.
+"############################## rule07 ##############################"
+====> Reduce(X) ⇒ ReshapeDegenerate(X)
+>>> Int
+Verifying rule Reduce(X) ⇒ ReshapeDegenerate(X)
+Verifying rule Reduce(X) ⇒ ReshapeDegenerate(X)
+Verifying with ndim: fromList [(rclassDegenerate,1),(rclass1,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=3.420121299859602e-2s
+Inferred bounds: fromList [(rclassDegenerate,1),(rclass1,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclassDegenerate,1),(rclass1,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclassDegenerate,1),(rclass1,1)]
+Verifying with ndim: fromList [(rclassDegenerate,1),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=3.481366100095329e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=3.683875299975625e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.4414305999234784e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=3.476662200046121e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclassDegenerate,1),(rclass1,1)], elapsed=0.14420262500061654s
+[SUCCESS-Int]: [0.17988792699907208s] Verification succeeded.
+>>> Real
+Verifying rule Reduce(X) ⇒ ReshapeDegenerate(X)
+Verifying rule Reduce(X) ⇒ ReshapeDegenerate(X)
+Verifying with ndim: fromList [(rclassDegenerate,1),(rclass1,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=3.535934499814175e-2s
+Inferred bounds: fromList [(rclassDegenerate,1),(rclass1,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclassDegenerate,1),(rclass1,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclassDegenerate,1),(rclass1,1)]
+Verifying with ndim: fromList [(rclassDegenerate,1),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=3.452925699821208e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=3.679603500131634e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.408754699921701e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=3.420007699969574e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclassDegenerate,1),(rclass1,1)], elapsed=0.1428534340011538s
+[SUCCESS-Real]: [0.17952384099771734s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.3594117679967894s] Verification succeeded.
+"############################## rule08 ##############################"
+====> Reduce(X) ⇒ ReshapeDegenerate(X)
+>>> Int
+Verifying rule Reduce(X) ⇒ ReshapeDegenerate(X)
+Verifying rule Reduce(X) ⇒ ReshapeDegenerate(X)
+Verifying with ndim: fromList [(rclassDegenerate,1),(rclass1,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=3.50705349992495e-2s
+Inferred bounds: fromList [(rclassDegenerate,1),(rclass1,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclassDegenerate,1),(rclass1,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclassDegenerate,1),(rclass1,1)]
+Verifying with ndim: fromList [(rclassDegenerate,1),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=3.326611399825197e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=3.650887999901897e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.439325500221457e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=3.4433602002536645e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclassDegenerate,1),(rclass1,1)], elapsed=0.14186030700147967s
+[SUCCESS-Int]: [0.17856070100242505s] Verification succeeded.
+>>> Real
+Verifying rule Reduce(X) ⇒ ReshapeDegenerate(X)
+Verifying rule Reduce(X) ⇒ ReshapeDegenerate(X)
+Verifying with ndim: fromList [(rclassDegenerate,1),(rclass1,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=3.398608999850694e-2s
+Inferred bounds: fromList [(rclassDegenerate,1),(rclass1,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclassDegenerate,1),(rclass1,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclassDegenerate,1),(rclass1,1)]
+Verifying with ndim: fromList [(rclassDegenerate,1),(rclass1,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=3.297337200274342e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=3.681959899768117e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=3.416694399857079e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=3.545385400138912e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclassDegenerate,1),(rclass1,1)], elapsed=0.142490717000328s
+[SUCCESS-Real]: [0.17796876400097972s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.35652946500340477s] Verification succeeded.

@@ -1,0 +1,13 @@
+variant,event,ndim,elapsed_sec,error
+D0,START,"fromList [(rclass,1)]",,
+D0,END,"fromList [(rclass,1)]",0.29330891899735434,
+D0,START,"fromList [(rclass,1)]",,
+D0,END,"fromList [(rclass,1)]",0.27208002699990175,
+D0,START,"fromList [(rclass,1)]",,
+D0,END,"fromList [(rclass,1)]",0.3141881720002857,
+D1,START,"fromList [(rclass,1)]",,
+D1,END,"fromList [(rclass,1)]",0.2801862349988369,
+D1,START,"fromList [(rclass,1)]",,
+D1,END,"fromList [(rclass,1)]",0.2762923629998113,
+D1,START,"fromList [(rclass,1)]",,
+D1,END,"fromList [(rclass,1)]",0.3163737779977964,

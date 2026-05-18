@@ -1,0 +1,46 @@
+Timestamp: Sat May 16 17:41:53 CDT 2026
+Repo: /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight
+Git commit: 39964ba
+
+which cvc5:
+/home/danda/tools/cvc5-poly-install/bin/cvc5
+
+cvc5 --version:
+This is cvc5 version 1.1.2 [git tag 1.1.2 branch HEAD]
+compiled with GCC version 13.3.0
+on May 16 2026 13:45:10
+
+Copyright (c) 2009-2023 by the authors and their institutional
+affiliations listed at https://cvc5.github.io/people.html
+
+cvc5 is open-source and is covered by the BSD license (modified).
+
+THIS SOFTWARE IS PROVIDED AS-IS, WITHOUT ANY WARRANTIES.
+USE AT YOUR OWN RISK.
+
+This version of cvc5 is linked against the following non-(L)GPL'ed
+third party libraries.
+
+  CaDiCaL - Simplified Satisfiability Solver
+  See https://github.com/arminbiere/cadical for copyright information.
+
+  SymFPU - The Symbolic Floating Point Unit
+  See https://github.com/martin-cs/symfpu/tree/CVC4 for copyright information.
+
+This version of cvc5 is linked against the following third party
+libraries covered by the LGPLv3 license.
+See licenses/lgpl-3.0.txt for more information.
+
+  GMP - Gnu Multi Precision Arithmetic Library
+  See http://gmplib.org for copyright information.
+
+  LibPoly polynomial library
+  See https://github.com/SRI-CSL/libpoly for copyright and
+  licensing information.
+
+See the file COPYING (distributed with the source code, and with
+all binaries) for the full cvc5 copyright, licensing, and (lack of)
+warranty information.
+
+
+TENSORRIGHT_EXTRA_RANKS=3 4

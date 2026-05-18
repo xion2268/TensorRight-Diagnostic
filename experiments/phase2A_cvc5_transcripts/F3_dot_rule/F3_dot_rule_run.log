@@ -1,0 +1,244 @@
+tensor-right-0.1.0.0: unregistering (components added: exe:rules-xla-dot)
+tensor-right> build (lib + exe) with ghc-9.10.1
+Preprocessing library for tensor-right-0.1.0.0...
+Building library for tensor-right-0.1.0.0...
+Preprocessing executable 'rules-xla-dot' for tensor-right-0.1.0.0...
+Building executable 'rules-xla-dot' for tensor-right-0.1.0.0...
+[1 of 2] Compiling Main [Source file changed]
+[3 of 3] Linking .stack-work/dist/x86_64-linux-tinfo6/ghc-9.10.1/build/rules-xla-dot/rules-xla-dot [Objects changed]
+tensor-right> copy/register
+Installing library in /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/.stack-work/install/x86_64-linux-tinfo6/c77e311363b1ed640c7ff7b1f6e8c2ced9051d57ef761ff538c7a4939fffff1d/9.10.1/lib/x86_64-linux-ghc-9.10.1-abbb/tensor-right-0.1.0.0-2pCnxPbV3LpLiWmyWQFNzN
+Installing executable rules-xla-dot in /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/.stack-work/install/x86_64-linux-tinfo6/c77e311363b1ed640c7ff7b1f6e8c2ced9051d57ef761ff538c7a4939fffff1d/9.10.1/bin
+Registering library for tensor-right-0.1.0.0...
+"############################## rule01 ##############################"
+====> Dot(Concat(X, Y), Concat(C, D)) ⇒ Reduce(Concat(Broadcast(Dot(X, C)), Broadcast(Dot(Y, D)))
+>>> Int
+Verifying rule Dot(Concat(X, Y), Concat(C, D)) ⇒ Reduce(Concat(Broadcast(Dot(X, C)), Broadcast(Dot(Y, D)))
+Verifying rule Dot(Concat(X, Y), Concat(C, D)) ⇒ Reduce(Concat(Broadcast(Dot(X, C)), Broadcast(Dot(Y, D)))
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[FAIL-Int]: [0.14022925700010092s] Verification failed with error: user error (Unexpected solver failure: SolvingError "fd:76: hClose: resource vanished (Broken pipe)\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:315:19 in ghc-internal:GHC.Internal.IO.Exception\n  ioException, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:319:20 in ghc-internal:GHC.Internal.IO.Exception\n\n")
+>>> Real
+Verifying rule Dot(Concat(X, Y), Concat(C, D)) ⇒ Reduce(Concat(Broadcast(Dot(X, C)), Broadcast(Dot(Y, D)))
+Verifying rule Dot(Concat(X, Y), Concat(C, D)) ⇒ Reduce(Concat(Broadcast(Dot(X, C)), Broadcast(Dot(Y, D)))
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[FAIL-Real]: [7.75342670003738e-2s] Verification failed with error: user error (Unexpected solver failure: SolvingError "fd:76: hClose: resource vanished (Broken pipe)\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:315:19 in ghc-internal:GHC.Internal.IO.Exception\n  ioException, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:319:20 in ghc-internal:GHC.Internal.IO.Exception\n\n")
+>>> Overall
+[FAIL-Overall]: [0.21776352400047472s] Verification failed with error: user error (Unexpected solver failure: SolvingError "fd:76: hClose: resource vanished (Broken pipe)\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:315:19 in ghc-internal:GHC.Internal.IO.Exception\n  ioException, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:319:20 in ghc-internal:GHC.Internal.IO.Exception\n\n")
+"############################## rule02 ##############################"
+====> Dot(A, B) ⇒ Dot(B, A)
+>>> Int
+Verifying rule Dot(A, B) ⇒ Dot(B, A)
+Verifying rule Dot(A, B) ⇒ Dot(B, A)
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+# all conditions: 0
+# all accesses: 4
+# filtered conditions: 0
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+  Verified forall right si exists left si.
+[SUCCESS-Int]: [0.5093438860003516s] Verification succeeded.
+>>> Real
+Verifying rule Dot(A, B) ⇒ Dot(B, A)
+Verifying rule Dot(A, B) ⇒ Dot(B, A)
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+# all conditions: 0
+# all accesses: 4
+# filtered conditions: 0
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+  Verified forall right si exists left si.
+[SUCCESS-Real]: [0.4372870689985575s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.9466309549989091s] Verification succeeded.
+"############################## rule03 ##############################"
+====> Dot(A,Dot(B,C)) ⇒ Dot(Dot(A,B),C)
+>>> Int
+Verifying rule Dot(A,Dot(B,C)) ⇒ Dot(Dot(A,B),C)
+Verifying rule Dot(A,Dot(B,C)) ⇒ Dot(Dot(A,B),C)
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+Model
+  { map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sizea0)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier sizec2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier sizea1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier sibcRhs)] -> -1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier siabRhs)] -> -1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass3) 0 (SimpleIdentifier sizec3)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier sizeb1)] -> 1 :: Integer,
+    i[rclass3.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier sizeb2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier sibcLhs)] -> 0 :: Integer,
+    i[rclass0.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier siabLhs)] -> 0 :: Integer
+  }
+[WARNING]: Some right si cannot be accessed.
+[WARNING]: Some SI cannot be accessed.
+  Verified forall left si exists right si.
+  Verified forall right si exists left si.
+[SUCCESS-Int]: [0.3641526480005268s] Verification succeeded.
+>>> Real
+Verifying rule Dot(A,Dot(B,C)) ⇒ Dot(Dot(A,B),C)
+Verifying rule Dot(A,Dot(B,C)) ⇒ Dot(Dot(A,B),C)
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+# all conditions: 0
+# all accesses: 3
+# filtered conditions: 0
+# filtered accesses: 3
+Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+Model
+  { map:[SymMap (SimpleIdentifier rclass0) 0 (SimpleIdentifier sizea0)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier sizec2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier sizea1)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier sibcRhs)] -> -1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier siabRhs)] -> -1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass3) 0 (SimpleIdentifier sizec3)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier sizeb1)] -> 1 :: Integer,
+    i[rclass3.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier sizeb2)] -> 1 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass2) 0 (SimpleIdentifier sibcLhs)] -> 0 :: Integer,
+    i[rclass0.0] -> 0 :: Integer,
+    map:[SymMap (SimpleIdentifier rclass1) 0 (SimpleIdentifier siabLhs)] -> 0 :: Integer
+  }
+[WARNING]: Some right si cannot be accessed.
+[WARNING]: Some SI cannot be accessed.
+  Verified forall left si exists right si.
+  Verified forall right si exists left si.
+[SUCCESS-Real]: [0.3835171629998513s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.7476698110003781s] Verification succeeded.
+"############################## rule04 ##############################"
+====> Dot(A,B) ⇒ Mul(Broadcast(A), Broadcast(B)) when no contraction
+>>> Int
+Verifying rule Dot(A,B) ⇒ Mul(Broadcast(A), Broadcast(B)) when no contraction
+Verifying rule Dot(A,B) ⇒ Mul(Broadcast(A), Broadcast(B)) when no contraction
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.10176186699936807s] Verification succeeded.
+>>> Real
+Verifying rule Dot(A,B) ⇒ Mul(Broadcast(A), Broadcast(B)) when no contraction
+Verifying rule Dot(A,B) ⇒ Mul(Broadcast(A), Broadcast(B)) when no contraction
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.10635767200074042s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.2081195390001085s] Verification succeeded.
+"############################## rule05 ##############################"
+====> Dot(A,B) ⇒ 0 when one of the dimensions is 0
+>>> Int
+Verifying rule Dot(A,B) ⇒ 0 when one of the dimensions is 0
+Verifying rule Dot(A,B) ⇒ 0 when one of the dimensions is 0
+Verifying with ndim: fromList [(brclass0,1),(crclass1,1),(rclass0,1),(brclass1,1),(rclass1,1),(crclass0,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 2
+Inferred bounds: fromList [(brclass0,1),(crclass1,1),(rclass0,1),(brclass1,1),(rclass1,1),(crclass0,1)]
+[INFO-Int]: Inferred bounds: fromList [(brclass0,1),(crclass1,1),(rclass0,1),(brclass1,1),(rclass1,1),(crclass0,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(brclass0,1),(crclass1,1),(rclass0,1),(brclass1,1),(rclass1,1),(crclass0,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition rules out all valid inputs (Or the rule is symbolically invalid).
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.15204409199941438s] Verification succeeded.
+>>> Real
+Verifying rule Dot(A,B) ⇒ 0 when one of the dimensions is 0
+Verifying rule Dot(A,B) ⇒ 0 when one of the dimensions is 0
+Verifying with ndim: fromList [(brclass0,1),(crclass1,1),(rclass0,1),(brclass1,1),(rclass1,1),(crclass0,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 2
+Inferred bounds: fromList [(brclass0,1),(crclass1,1),(rclass0,1),(brclass1,1),(rclass1,1),(crclass0,1)]
+[INFO-Real]: Inferred bounds: fromList [(brclass0,1),(crclass1,1),(rclass0,1),(brclass1,1),(rclass1,1),(crclass0,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(brclass0,1),(crclass1,1),(rclass0,1),(brclass1,1),(rclass1,1),(crclass0,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition rules out all valid inputs (Or the rule is symbolically invalid).
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.15444592199855833s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.3064900139979727s] Verification succeeded.
+"############################## rule06 ##############################"
+====> Dot(A,B) ⇒ Reduce(Mul(Broadcast(Transpose(A)), Broadcast(Transpose(B)))) when rhs only have contraction and batch rclasses
+>>> Int
+Verifying rule Dot(A,B) ⇒ Reduce(Mul(Broadcast(Transpose(A)), Broadcast(Transpose(B)))) when rhs only have contraction and batch rclasses
+Verifying rule Dot(A,B) ⇒ Reduce(Mul(Broadcast(Transpose(A)), Broadcast(Transpose(B)))) when rhs only have contraction and batch rclasses
+Verifying with ndim: fromList [(crclass,1),(brclass,1),(rclass,1)]
+# all conditions: 0
+# all accesses: 4
+# filtered conditions: 0
+# filtered accesses: 2
+Inferred bounds: fromList [(crclass,1),(brclass,1),(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(crclass,1),(brclass,1),(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(crclass,1),(brclass,1),(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+  Verified forall right si exists left si.
+[SUCCESS-Int]: [0.5198837839998305s] Verification succeeded.
+>>> Real
+Verifying rule Dot(A,B) ⇒ Reduce(Mul(Broadcast(Transpose(A)), Broadcast(Transpose(B)))) when rhs only have contraction and batch rclasses
+Verifying rule Dot(A,B) ⇒ Reduce(Mul(Broadcast(Transpose(A)), Broadcast(Transpose(B)))) when rhs only have contraction and batch rclasses
+Verifying with ndim: fromList [(crclass,1),(brclass,1),(rclass,1)]
+# all conditions: 0
+# all accesses: 4
+# filtered conditions: 0
+# filtered accesses: 2
+Inferred bounds: fromList [(crclass,1),(brclass,1),(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(crclass,1),(brclass,1),(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(crclass,1),(brclass,1),(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+  Verified forall right si exists left si.
+[SUCCESS-Real]: [0.5259194629998092s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [1.0458032469996397s] Verification succeeded.

@@ -1,0 +1,4 @@
+variant,meaning,status,run_exit_code,wall_seconds,max_rss_kb,last_timing_marker,started_stages,completed_stages
+D2,newMap(rcSize) + sz>=0,TIMEOUT_60S,124,60.02,82816,[STAGE-START]: precondition-valid-input-check,precondition-weakest-check | precondition-valid-input-check,precondition-weakest-check:8.059482799944817e-2s
+D3,"newMap(rcSize), no size lower bound",TIMEOUT_60S,124,60.01,82820,[STAGE-START]: precondition-valid-input-check,precondition-weakest-check | precondition-valid-input-check,precondition-weakest-check:7.425586899989867e-2s
+H1,remove explicit rcHigh>=0,TIMEOUT_60S,124,60.01,82816,[STAGE-START]: precondition-valid-input-check,precondition-weakest-check | precondition-valid-input-check,precondition-weakest-check:7.516819599914015e-2s

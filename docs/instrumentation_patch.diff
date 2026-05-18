@@ -1,0 +1,285 @@
+diff --git a/src/TensorRight/Internal/Core/Verify.hs b/src/TensorRight/Internal/Core/Verify.hs
+index 48d6145..775c5e2 100644
+--- a/src/TensorRight/Internal/Core/Verify.hs
++++ b/src/TensorRight/Internal/Core/Verify.hs
+@@ -18,13 +18,15 @@ module TensorRight.Internal.Core.Verify
+ where
+ 
+ import Control.DeepSeq (force)
+-import Control.Exception (evaluate)
++import Control.Exception (evaluate, onException)
+ import Control.Monad (unless, void, when)
+ import Control.Monad.Except (ExceptT, runExceptT)
+ import Data.Foldable (traverse_)
+ import qualified Data.HashMap.Lazy as HM
+ import qualified Data.Text as T
++import GHC.Clock (getMonotonicTime)
+ import GHC.Generics (Generic)
++import System.IO (hFlush, stdout)
+ import Grisette
+   ( ConstantSymbolSet,
+     EvalSym (evalSym),
+@@ -136,6 +138,32 @@ rewritingRuleAccess (BoolTensor lhsTensor) (BoolTensor rhsTensor) =
+   typedRewritingRuleAccess lhsTensor rhsTensor
+ rewritingRuleAccess _ _ = error "Different types of tensors"
+ 
++timedStage :: String -> IO a -> IO a
++timedStage stageName action = do
++  stageStartTime <- getMonotonicTime
++  putStrLn $ "[STAGE-START]: " <> stageName
++  hFlush stdout
++  result <-
++    action
++      `onException` do
++        stageFailTime <- getMonotonicTime
++        putStrLn $
++          "[STAGE-FAIL]: "
++            <> stageName
++            <> ", elapsed="
++            <> show (stageFailTime - stageStartTime)
++            <> "s"
++        hFlush stdout
++  stageEndTime <- getMonotonicTime
++  putStrLn $
++    "[STAGE-END]: "
++      <> stageName
++      <> ", elapsed="
++      <> show (stageEndTime - stageStartTime)
++      <> "s"
++  hFlush stdout
++  return result
++
+ verifyRule :: VerifyTask -> IO ()
+ verifyRule
+   ( VerifyTask
+@@ -188,32 +216,34 @@ verifyRule
+       rewritingRuleAccess lhsTensor rhsTensor inputIndices
+ 
+     wpCheckSol1 <-
+-      solve
+-        config
+-        ( symNot preCond
+-            .&& lhsTensorIsValid
+-            .&& rhsTensorIsValid
+-            .&& lhsAccessIsValid
+-            .&& rhsAccessIsValid
+-            .&& shapeEqualCond
+-            .&& rewriteEquivalent
+-        )
++      timedStage "precondition-weakest-check" $
++        solve
++          config
++          ( symNot preCond
++              .&& lhsTensorIsValid
++              .&& rhsTensorIsValid
++              .&& lhsAccessIsValid
++              .&& rhsAccessIsValid
++              .&& shapeEqualCond
++              .&& rewriteEquivalent
++          )
+     case wpCheckSol1 of
+       Left Unsat -> putStrLn "  Pre-condition is weakest."
+       Left err -> fail $ "  Solver failed with error: " <> show err
+       Right _ -> putStrLn "  Pre-condition is stronger than needed."
+ 
+     wpCheckSol2 <-
+-      solve
+-        config
+-        ( preCond
+-            .&& lhsTensorIsValid
+-            .&& rhsTensorIsValid
+-            .&& lhsAccessIsValid
+-            .&& rhsAccessIsValid
+-            .&& shapeEqualCond
+-            .&& rewriteEquivalent
+-        )
++      timedStage "precondition-valid-input-check" $
++        solve
++          config
++          ( preCond
++              .&& lhsTensorIsValid
++              .&& rhsTensorIsValid
++              .&& lhsAccessIsValid
++              .&& rhsAccessIsValid
++              .&& shapeEqualCond
++              .&& rewriteEquivalent
++          )
+     case wpCheckSol2 of
+       Left Unsat -> putStrLn "  Pre-condition rules out all valid inputs (Or the rule is symbolically invalid)."
+       Left err -> fail $ "  Solver failed with error: " <> show err
+@@ -300,7 +330,7 @@ verifyRule
+               .&& rhsAccessIsValid
+               .&& siRelationDiffLeft
+               .&& siRelationNEqLeft
+-      soll2r <- solve config condl2r
++      soll2r <- timedStage "si-bijection-multiple-left-check" $ solve config condl2r
+       bil2r <- case soll2r of
+         Left Unsat -> return True
+         Left err -> do
+@@ -322,7 +352,7 @@ verifyRule
+               .&& rhsAccessIsValid
+               .&& siRelationDiffRight
+               .&& siRelationNEqRight
+-      solr2l <- solve config condr2l
++      solr2l <- timedStage "si-bijection-multiple-right-check" $ solve config condr2l
+       bir2l <- case solr2l of
+         Left Unsat -> return True
+         Left err -> do
+@@ -347,7 +377,7 @@ verifyRule
+                           .&& rhsAccessIsValid
+                           .&& rhsTensorIsValid
+                     )
+-          r <- solve (withTimeout 5000000 config) condl
++          r <- timedStage "si-accessibility-left-check" $ solve (withTimeout 5000000 config) condl
+           allokl <- case r of
+             Left Unsat -> return True
+             Left err -> do
+@@ -371,7 +401,7 @@ verifyRule
+                           .&& lhsAccessIsValid
+                           .&& lhsTensorIsValid
+                     )
+-          r <- solve (withTimeout 5000000 config) condr
++          r <- timedStage "si-accessibility-right-check" $ solve (withTimeout 5000000 config) condr
+           allokr <- case r of
+             Left Unsat -> return True
+             Left err -> do
+@@ -401,7 +431,7 @@ verifyRule
+                       .&& rewriteEquivalent
+                   )
+               )
+-    sol1 <- solve config cond1
++    sol1 <- timedStage "main-left-to-right-check" $ solve config cond1
+     case sol1 of
+       Left Unsat -> putStrLn "  Verified forall left si exists right si."
+       Left err -> fail $ "  Verification for forall left si exists right si fails due to unexpected solver failure" <> show err
+@@ -425,7 +455,7 @@ verifyRule
+                     )
+                 )
+ 
+-      sol2 <- solve config cond2
++      sol2 <- timedStage "main-right-to-left-check" $ solve config cond2
+       case sol2 of
+         Left Unsat -> putStrLn "  Verified forall right si exists left si."
+         Left err -> fail $ "  Verification for forall right si exists left si fails due to unexpected solver failure" <> show err
+diff --git a/src/TensorRight/Internal/DSL/Verify.hs b/src/TensorRight/Internal/DSL/Verify.hs
+index bd2bece..2557aa1 100644
+--- a/src/TensorRight/Internal/DSL/Verify.hs
++++ b/src/TensorRight/Internal/DSL/Verify.hs
+@@ -18,7 +18,7 @@ module TensorRight.Internal.DSL.Verify
+   )
+ where
+ 
+-import Control.Exception (SomeException, handle)
++import Control.Exception (SomeException, handle, throwIO, try)
+ import Control.Monad (when, (>=>))
+ import Control.Monad.Except (runExceptT)
+ import Control.Monad.State (evalState)
+@@ -31,6 +31,8 @@ import Data.Maybe (fromJust)
+ import qualified Data.Set.Ordered as OS
+ import qualified Data.Text as T
+ import GHC.Clock (getMonotonicTime)
++import System.Environment (lookupEnv)
++import System.IO (BufferMode (LineBuffering), hFlush, hSetBuffering, stdout)
+ import Grisette
+   ( ExtractSym (extractSymMaybe),
+     GrisetteSMTConfig,
+@@ -297,6 +299,7 @@ bracketFailure rewrite action = do
+ 
+ verifyDSLWithImpl :: GrisetteSMTConfig -> Maybe String -> DSLContext Rewrite -> IO ()
+ verifyDSLWithImpl solverConfig theoryInfo rewrite = do
++  hSetBuffering stdout LineBuffering
+   case runDSLContext rewrite of
+     Left err -> fail $ T.unpack err
+     Right (rewrite, env) -> do
+@@ -304,6 +307,9 @@ verifyDSLWithImpl solverConfig theoryInfo rewrite = do
+       let bound0 = baseRClassBound0 rewrite env
+       (task, nonSingletonRClasses, singletonRClasses, shape) <-
+         verifyDSLWithNDim solverConfig rewrite env bound0
++      boundStartTime <- getMonotonicTime
++      putStrLn "[BOUND-INFERENCE-START]"
++      hFlush stdout
+       inferredBound <-
+         inferBound
+           solverConfig
+@@ -311,6 +317,12 @@ verifyDSLWithImpl solverConfig theoryInfo rewrite = do
+           nonSingletonRClasses
+           singletonRClasses
+           shape
++      boundEndTime <- getMonotonicTime
++      putStrLn $
++        "[BOUND-INFERENCE-END]: elapsed="
++          <> show (boundEndTime - boundStartTime)
++          <> "s"
++      hFlush stdout
+       putStrLn $ "Inferred bounds: " <> show inferredBound
+       putStrLn $
+         "[INFO"
+@@ -323,10 +335,66 @@ verifyDSLWithImpl solverConfig theoryInfo rewrite = do
+           <> "]: Number of bounded verification tasks: "
+           <> show (product inferredBound)
+       let ndims = allNdims $ HM.toList inferredBound
++      extraRankEnv <- lookupEnv "TENSORRIGHT_EXTRA_RANKS"
++      let extraRanks = maybe [] (map read . words) extraRankEnv
++      let higherRankNdims =
++            concatMap
++              ( \rank ->
++                  let uniformRank = HM.map (const rank) inferredBound
++                      singleRClassRanks =
++                        [ HM.insert rclassIdent rank inferredBound
++                          | (rclassIdent, _) <- HM.toList inferredBound
++                        ]
++                   in uniformRank : singleRClassRanks
++              )
++              extraRanks
++      when (not $ null higherRankNdims) $ do
++        putStrLn $
++          "[HIGHER-RANK-PROBE]: requested ranks="
++            <> show extraRanks
++        putStrLn $
++          "[HIGHER-RANK-PROBE]: additional diagnostic tasks="
++            <> show (length higherRankNdims)
++        traverse_
++          ( \ndim ->
++              putStrLn $
++                "[HIGHER-RANK-PROBE-NDIM]: "
++                  <> show ndim
++          )
++          higherRankNdims
++        hFlush stdout
++      let ndimsToRun = ndims <> higherRankNdims
+       let fst4 (a, _, _, _) = a
+       traverse_
+-        (verifyDSLWithNDim solverConfig rewrite env >=> verifyRule . fst4)
+-        ndims
++        ( \ndim -> do
++            taskStartTime <- getMonotonicTime
++            putStrLn $ "[TASK-START]: ndim=" <> show ndim
++            hFlush stdout
++            taskResult <-
++              try
++                (verifyDSLWithNDim solverConfig rewrite env ndim >>= verifyRule . fst4)
++            taskEndTime <- getMonotonicTime
++            case taskResult of
++              Right () -> do
++                putStrLn $
++                  "[TASK-END]: ndim="
++                    <> show ndim
++                    <> ", elapsed="
++                    <> show (taskEndTime - taskStartTime)
++                    <> "s"
++                hFlush stdout
++              Left (e :: SomeException) -> do
++                putStrLn $
++                  "[TASK-FAIL]: ndim="
++                    <> show ndim
++                    <> ", elapsed="
++                    <> show (taskEndTime - taskStartTime)
++                    <> "s, error="
++                    <> show e
++                hFlush stdout
++                throwIO e
++        )
++        ndimsToRun
+   where
+     allNdims :: [(RClassIdentifier, Int)] -> [HM.HashMap RClassIdentifier Int]
+     allNdims inferredBoundList =

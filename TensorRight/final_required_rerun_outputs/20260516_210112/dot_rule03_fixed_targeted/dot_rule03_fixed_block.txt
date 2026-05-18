@@ -1,0 +1,78 @@
+====> Dot(A,Dot(B,C)) ⇒ Dot(Dot(A,B),C)
+>>> Int
+Verifying rule Dot(A,Dot(B,C)) ⇒ Dot(Dot(A,B),C)
+Verifying rule Dot(A,Dot(B,C)) ⇒ Dot(Dot(A,B),C)
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 6
+# filtered conditions: 0
+# filtered accesses: 3
+[BOUND-INFERENCE-END]: elapsed=0.2112916629994288s
+Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.7795228001195937e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=6.278330599889159e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=5.281764900428243e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=5.5072483999538235e-2s
+[STAGE-START]: si-accessibility-left-check
+[STAGE-END]: si-accessibility-left-check, elapsed=5.7361799001228064e-2s
+[STAGE-START]: si-accessibility-right-check
+[STAGE-END]: si-accessibility-right-check, elapsed=5.386396799440263e-2s
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=5.6821334997948725e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=5.744729500293033e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)], elapsed=0.4256583789974684s
+[SUCCESS-Int]: [0.6372283029995742s] Verification succeeded.
+>>> Real
+Verifying rule Dot(A,Dot(B,C)) ⇒ Dot(Dot(A,B),C)
+Verifying rule Dot(A,Dot(B,C)) ⇒ Dot(Dot(A,B),C)
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 0
+# all accesses: 6
+# filtered conditions: 0
+# filtered accesses: 3
+[BOUND-INFERENCE-END]: elapsed=0.2041497789978166s
+Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+Verifying with ndim: fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=2.7750807996199e-2s
+  Pre-condition is weakest.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=6.380518100195331e-2s
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+[STAGE-START]: si-bijection-multiple-left-check
+[STAGE-END]: si-bijection-multiple-left-check, elapsed=5.371690299944021e-2s
+[STAGE-START]: si-bijection-multiple-right-check
+[STAGE-END]: si-bijection-multiple-right-check, elapsed=5.350548899878049e-2s
+[STAGE-START]: si-accessibility-left-check
+[STAGE-END]: si-accessibility-left-check, elapsed=5.324232199927792e-2s
+[STAGE-START]: si-accessibility-right-check
+[STAGE-END]: si-accessibility-right-check, elapsed=5.607894299464533e-2s
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=5.56854509995901e-2s
+  Verified forall left si exists right si.
+[STAGE-START]: main-right-to-left-check
+[STAGE-END]: main-right-to-left-check, elapsed=5.687704999581911e-2s
+  Verified forall right si exists left si.
+[TASK-END]: ndim=fromList [(rclass0,1),(rclass2,1),(rclass1,1),(rclass3,1)], elapsed=0.4223356069996953s
+[SUCCESS-Real]: [0.626633302999835s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [1.2638616059994092s] Verification succeeded.
+"############################## rule04 ##############################"

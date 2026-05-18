@@ -1,0 +1,41 @@
+    80	rule08 :: forall a. NumRule a
+    81	rule08 _ = do
+    82	  rclass <- newRClass "rclass"
+    83	  map <- newMap "map" rclass
+    84	  tA <- newTensor @a "A" [rclass --> map]
+    85	  tB <- newTensor @a "B" [rclass --> map]
+    86	  tC <- newTensor @a "C" [rclass --> map]
+    87	  lhs <- numBinOp Add (numBinOp Mul tA tC) (numBinOp Mul tB tC)
+    88	  rhs <- numBinOp Mul (numBinOp Add tA tB) tC
+    89	  rewrite "Add(Mul(A, C), Mul(B, C)) ⇒ Mul(Add(A, B), C)" lhs rhs
+    90	
+    91	rule09 :: forall a. NumRule a
+    92	rule09 _ = do
+    93	  rclass <- newRClass "rclass"
+    94	  map <- newMap "map" rclass
+    95	  tA <- newTensor @a "A" [rclass --> map]
+    96	  lhs <- numBinOp Mul (numUnaryOp Abs tA) (numUnaryOp Abs tA)
+    97	  rhs <- numBinOp Mul tA tA
+    98	  rewrite "Mul(Abs(A), Abs(A)) ⇒ Mul(A, A)" lhs rhs
+    99	
+   100	rule10 :: DSLContext Rewrite
+   101	rule10 = do
+   102	  rclass <- newRClass "rclass"
+   103	  map <- newMap "map" rclass
+   104	  tA <- newTensor @TensorReal "A" [rclass --> map]
+   105	  tB <- newTensor @TensorReal "B" [rclass --> map]
+   106	  lhs <- numBinOp Mul (numUnaryOp Exp tA) (numUnaryOp Exp tB)
+   107	  rhs <- numUnaryOp Exp (numBinOp Add tA tB)
+   108	  rewrite "Mul(Exp(A), Exp(B)) ⇒ Exp(Add(A, B))" lhs rhs
+   109	
+   110	main :: IO ()
+   111	main = do
+   112	  print "############################## rule01 ##############################"
+   113	  verifyNumDSL rule01
+   114	  print "############################## rule02 ##############################"
+   115	  verifyNumDSL rule02
+   116	  print "############################## rule03 ##############################"
+   117	  verifyNumDSL rule03
+   118	  print "############################## rule04 ##############################"
+   119	  verifyNumDSL rule04
+   120	  print "############################## rule05 ##############################"

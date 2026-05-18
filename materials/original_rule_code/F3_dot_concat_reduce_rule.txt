@@ -1,0 +1,95 @@
+     1	module Main (main) where
+     2	
+     3	import Debug.Trace (traceShow)
+     4	import Grisette hiding (dot, (-->))
+     5	import TensorRight
+     6	
+     7	rule01 :: forall a. NumRule a
+     8	rule01 _ = do
+     9	  [rclass0, rclass1, rclass2] <- newRClasses ["rclass0", "rclass1", "rclass2"]
+    10	  [xs0, ys0, dotsi, sixc, siyd, sir, rclass0AllOne] <-
+    11	    newMaps
+    12	      ["xs0", "ys0", "dotsi", "sixc", "siyd", "sir", "allOne"]
+    13	      rclass0
+    14	  [xs1, ys1] <- newMaps ["xs1", "ys1"] rclass1
+    15	  [cs2, ds2] <- newMaps ["cs2", "ds2"] rclass2
+    16	  x <- newTensor @a "x" [rclass0 --> xs0, rclass1 --> xs1]
+    17	  y <- newTensor @a "y" [rclass0 --> ys0, rclass1 --> ys1]
+    18	  c <- newTensor @a "c" [rclass0 --> xs0, rclass2 --> cs2]
+    19	  d <- newTensor @a "d" [rclass0 --> ys0, rclass2 --> ds2]
+    20	  lhs <-
+    21	    dot
+    22	      (concatTensor x y $ ByRClass rclass0)
+    23	      (concatTensor c d $ ByRClass rclass0)
+    24	      [rclass0 --> dotsi]
+    25	      []
+    26	  rhs <-
+    27	    reduce
+    28	      ( concatTensor
+    29	          (broadcast (dot x c [rclass0 --> sixc] []) [rclass0 --> rclass0AllOne])
+    30	          (broadcast (dot y d [rclass0 --> siyd] []) [rclass0 --> rclass0AllOne])
+    31	          $ ByRClass rclass0
+    32	      )
+    33	      [rclass0 --> sir]
+    34	  precondition [rclass0AllOne] $ \[rclass0AllOne] -> rclass0AllOne .== 1
+    35	  let siCondition [vdotsi, vsixc, vsiyd, vsir, vxs0, vys0] =
+    36	        symIte
+    37	          (vsir .== 0)
+    38	          (vdotsi .== vsixc)
+    39	          (vdotsi .== vsiyd + vxs0)
+    40	          .&& (vsixc .>= 0)
+    41	          .&& (vsiyd .>= 0)
+    42	          .&& (vsixc .< vxs0)
+    43	          .&& (vsiyd .< vys0)
+    44	          .&& (vsir .== 0 .|| vsir .== 1)
+    45	      siCondition _ = undefined
+    46	  siRelation [dotsi, sixc, siyd, sir, xs0, ys0] siCondition
+    47	  checkSIMap [dotsi] [sir, sixc, siyd]
+    48	  let lhsStr = "Dot(Concat(X, Y), Concat(C, D))"
+    49	  let rhsStr = "Reduce(Concat(Broadcast(Dot(X, C)), Broadcast(Dot(Y, D)))"
+    50	  rewrite (lhsStr <> " ⇒ " <> rhsStr) lhs rhs
+    51	
+    52	rule02 :: forall a. NumRule a
+    53	rule02 _ = do
+    54	  [rclass0, rclass1, rclass2, rclass3] <- newRClasses ["rclass0", "rclass1", "rclass2", "rclass3"]
+    55	  [size0, lhssi0, rhssi0] <- newMaps ["size0", "lhssi0", "rhssi0"] rclass0
+    56	  size1 <- newMap "size1" rclass1
+    57	  size2 <- newMap "size2" rclass2
+    58	  size3 <- newMap "size3" rclass3
+    59	  a <- newTensor @a "a" [rclass0 --> size0, rclass1 --> size1, rclass2 --> size2]
+    60	  b <- newTensor @a "b" [rclass0 --> size0, rclass1 --> size1, rclass3 --> size3]
+    61	  lhs <- dot a b [rclass0 --> lhssi0] [ByRClass rclass1]
+    62	  rhs <- dot b a [rclass0 --> rhssi0] [ByRClass rclass1]
+    63	  siRelation [lhssi0, rhssi0] $ \[vlhssi0, vrhssi0] -> vlhssi0 .== vrhssi0
+    64	  checkSIMap [lhssi0] [rhssi0]
+    65	  rewrite "Dot(A, B) ⇒ Dot(B, A)" lhs rhs
+    66	
+    67	rule03 :: forall a. NumRule a
+    68	rule03 _ = do
+    69	  [rclass0, rclass1, rclass2, rclass3] <- newRClasses ["rclass0", "rclass1", "rclass2", "rclass3"]
+    70	  [sizea0] <- newMaps ["sizea0"] rclass0
+    71	  [sizea1, sizeb1, siabLhs, siabRhs] <- newMaps ["sizea1", "sizeb1", "siabLhs", "siabRhs"] rclass1
+    72	  [sizeb2, sizec2, sibcLhs, sibcRhs] <- newMaps ["sizeb2", "sizec2", "sibcLhs", "sibcRhs"] rclass2
+    73	  [sizec3] <- newMaps ["sizec3"] rclass3
+    74	
+    75	  tensorA <- newTensor @a "tensorA" [rclass0 --> sizea0, rclass1 --> sizea1]
+    76	  tensorB <- newTensor @a "tensorB" [rclass1 --> sizeb1, rclass2 --> sizeb2]
+    77	  tensorC <- newTensor @a "tensorC" [rclass2 --> sizec2, rclass3 --> sizec3]
+    78	
+    79	  lhs <-
+    80	    dot
+    81	      tensorA
+    82	      ( dot
+    83	          tensorB
+    84	          tensorC
+    85	          [rclass2 --> sibcLhs]
+    86	          []
+    87	      )
+    88	      [rclass1 --> siabLhs]
+    89	      []
+    90	  rhs <-
+    91	    dot
+    92	      ( dot
+    93	          tensorA
+    94	          tensorB
+    95	          [rclass1 --> siabRhs]

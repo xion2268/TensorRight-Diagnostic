@@ -1,0 +1,30 @@
+Wrote 119 rules to /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/final_required_rerun_outputs/20260516_210112/full_batch_poly/analysis/xla_rule_results_corrected_poly.csv
+
+Status counts:
+failed: 2
+success: 112
+success_with_warning: 4
+unknown: 1
+
+Category/status counts:
+broadcast                    success                  9
+concat                       success                  4
+conv                         success                  2
+conv                         success_with_warning     1
+conv                         unknown                  1
+div_rem                      failed                   2
+div_rem                      success                  6
+dot                          success                  5
+dot                          success_with_warning     2
+dynamic_slice                success                  6
+dynamic_update_slice         success                  4
+elementwise_arithmetic       success                  16
+exp_nonlinear                success                  1
+iota                         success                  1
+layout_like                  success                  6
+logical_comparison           success                  19
+min_max_clamp_select         success                  6
+pad                          success                  5
+reduce                       success                  6
+reduce                       success_with_warning     1
+slice                        success                  16

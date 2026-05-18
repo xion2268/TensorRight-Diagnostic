@@ -1,0 +1,622 @@
+tensor-right-0.1.0.0: unregistering (components added: exe:rules-xla-slice)
+tensor-right> build (lib + exe) with ghc-9.10.1
+Preprocessing library for tensor-right-0.1.0.0...
+Building library for tensor-right-0.1.0.0...
+Preprocessing executable 'rules-xla-slice' for tensor-right-0.1.0.0...
+Building executable 'rules-xla-slice' for tensor-right-0.1.0.0...
+[1 of 2] Compiling Main [Source file changed]
+[3 of 3] Linking .stack-work/dist/x86_64-linux-tinfo6/ghc-9.10.1/build/rules-xla-slice/rules-xla-slice [Objects changed]
+tensor-right> copy/register
+Installing library in /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/.stack-work/install/x86_64-linux-tinfo6/c77e311363b1ed640c7ff7b1f6e8c2ced9051d57ef761ff538c7a4939fffff1d/9.10.1/lib/x86_64-linux-ghc-9.10.1-abbb/tensor-right-0.1.0.0-2pCnxPbV3LpLiWmyWQFNzN
+Installing executable rules-xla-slice in /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/.stack-work/install/x86_64-linux-tinfo6/c77e311363b1ed640c7ff7b1f6e8c2ced9051d57ef761ff538c7a4939fffff1d/9.10.1/bin
+Registering library for tensor-right-0.1.0.0...
+"############################## rule01 ##############################"
+====> Slice(A) ⇒ A
+>>> Bool
+Verifying rule Slice(A) ⇒ A
+Verifying rule Slice(A) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Bool]: [0.30843920199913555s] Verification succeeded.
+>>> Int
+Verifying rule Slice(A) ⇒ A
+Verifying rule Slice(A) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.21701451599983557s] Verification succeeded.
+>>> Real
+Verifying rule Slice(A) ⇒ A
+Verifying rule Slice(A) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.2062753989994235s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.7317291169983946s] Verification succeeded.
+"############################## rule02 ##############################"
+====> Slice(Const) ⇒ Const
+>>> Bool
+Verifying rule Slice(Const) ⇒ Const
+Verifying rule Slice(Const) ⇒ Const
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Bool]: [0.14348748900010833s] Verification succeeded.
+>>> Int
+Verifying rule Slice(Const) ⇒ Const
+Verifying rule Slice(Const) ⇒ Const
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.1731117479994282s] Verification succeeded.
+>>> Real
+Verifying rule Slice(Const) ⇒ Const
+Verifying rule Slice(Const) ⇒ Const
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.13388888000008592s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.45048811699962243s] Verification succeeded.
+"############################## rule03 ##############################"
+====> Slice(Broadcast(A)) ⇒ Broadcast(Slice(A))
+>>> Bool
+Verifying rule Slice(Broadcast(A)) ⇒ Broadcast(Slice(A))
+Verifying rule Slice(Broadcast(A)) ⇒ Broadcast(Slice(A))
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Bool]: [0.1898100840007828s] Verification succeeded.
+>>> Int
+Verifying rule Slice(Broadcast(A)) ⇒ Broadcast(Slice(A))
+Verifying rule Slice(Broadcast(A)) ⇒ Broadcast(Slice(A))
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.19193959100084612s] Verification succeeded.
+>>> Real
+Verifying rule Slice(Broadcast(A)) ⇒ Broadcast(Slice(A))
+Verifying rule Slice(Broadcast(A)) ⇒ Broadcast(Slice(A))
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 0
+# all accesses: 1
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.1971505880010227s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.5789002630026516s] Verification succeeded.
+"############################## rule04 ##############################"
+====> Slice(Pad(A)) ⇒ A
+>>> Bool
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+[FAIL-Bool]: [7.498082000165596e-2s] Verification failed with error: user error (Unexpected solver failure: SolvingError "fd:76: hClose: resource vanished (Broken pipe)\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:315:19 in ghc-internal:GHC.Internal.IO.Exception\n  ioException, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:319:20 in ghc-internal:GHC.Internal.IO.Exception\n\n")
+>>> Int
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+[FAIL-Int]: [6.539204499858897e-2s] Verification failed with error: user error (Unexpected solver failure: SolvingError "fd:76: hClose: resource vanished (Broken pipe)\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:315:19 in ghc-internal:GHC.Internal.IO.Exception\n  ioException, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:319:20 in ghc-internal:GHC.Internal.IO.Exception\n\n")
+>>> Real
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+[FAIL-Real]: [6.776554200041573e-2s] Verification failed with error: user error (Unexpected solver failure: SolvingError "fd:76: hClose: resource vanished (Broken pipe)\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:315:19 in ghc-internal:GHC.Internal.IO.Exception\n  ioException, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:319:20 in ghc-internal:GHC.Internal.IO.Exception\n\n")
+>>> Overall
+[FAIL-Overall]: [0.20813840700066066s] Verification failed with error: user error (Unexpected solver failure: SolvingError "fd:76: hClose: resource vanished (Broken pipe)\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:315:19 in ghc-internal:GHC.Internal.IO.Exception\n  ioException, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:319:20 in ghc-internal:GHC.Internal.IO.Exception\n\n")
+"############################## rule05 ##############################"
+====> Slice(Pad(A, v)) ⇒ Broadcast(v)
+>>> Bool
+Verifying rule Slice(Pad(A, v)) ⇒ Broadcast(v)
+Verifying rule Slice(Pad(A, v)) ⇒ Broadcast(v)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 1
+# all accesses: 1
+# filtered conditions: 1
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Bool]: [0.47979585400025826s] Verification succeeded.
+>>> Int
+Verifying rule Slice(Pad(A, v)) ⇒ Broadcast(v)
+Verifying rule Slice(Pad(A, v)) ⇒ Broadcast(v)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 1
+# all accesses: 1
+# filtered conditions: 1
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.7640219910008454s] Verification succeeded.
+>>> Real
+Verifying rule Slice(Pad(A, v)) ⇒ Broadcast(v)
+Verifying rule Slice(Pad(A, v)) ⇒ Broadcast(v)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 1
+# all accesses: 1
+# filtered conditions: 1
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.5200682769991545s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [1.7638861220002582s] Verification succeeded.
+"############################## rule06 ##############################"
+====> Slice(Pad(A, v)) ⇒ Slice(A)
+>>> Bool
+Verifying rule Slice(Pad(A, v)) ⇒ Slice(A)
+Verifying rule Slice(Pad(A, v)) ⇒ Slice(A)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 1
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Bool]: [0.363622351000231s] Verification succeeded.
+>>> Int
+Verifying rule Slice(Pad(A, v)) ⇒ Slice(A)
+Verifying rule Slice(Pad(A, v)) ⇒ Slice(A)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 1
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.36258896499930415s] Verification succeeded.
+>>> Real
+Verifying rule Slice(Pad(A, v)) ⇒ Slice(A)
+Verifying rule Slice(Pad(A, v)) ⇒ Slice(A)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 1
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.3698538300013752s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [1.0960651460009103s] Verification succeeded.
+"############################## rule07 ##############################"
+====> Slice(Slice(A)) ⇒ Slice(A)
+>>> Bool
+Verifying rule Slice(Slice(A)) ⇒ Slice(A)
+Verifying rule Slice(Slice(A)) ⇒ Slice(A)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Bool]: [0.3286315850000392s] Verification succeeded.
+>>> Int
+Verifying rule Slice(Slice(A)) ⇒ Slice(A)
+Verifying rule Slice(Slice(A)) ⇒ Slice(A)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.33623753400024725s] Verification succeeded.
+>>> Real
+Verifying rule Slice(Slice(A)) ⇒ Slice(A)
+Verifying rule Slice(Slice(A)) ⇒ Slice(A)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.33749456199984706s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [1.0023636810001335s] Verification succeeded.
+"############################## rule08 ##############################"
+====> Slice(Concat(A, B), A.size, A.size + B.size) ⇒ B
+>>> Bool
+Verifying rule Slice(Concat(A, B), A.size, A.size + B.size) ⇒ B
+Verifying rule Slice(Concat(A, B), A.size, A.size + B.size) ⇒ B
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 1
+# all accesses: 3
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Bool]: [0.3128951680009777s] Verification succeeded.
+>>> Int
+Verifying rule Slice(Concat(A, B), A.size, A.size + B.size) ⇒ B
+Verifying rule Slice(Concat(A, B), A.size, A.size + B.size) ⇒ B
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 1
+# all accesses: 3
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.3040902830016421s] Verification succeeded.
+>>> Real
+Verifying rule Slice(Concat(A, B), A.size, A.size + B.size) ⇒ B
+Verifying rule Slice(Concat(A, B), A.size, A.size + B.size) ⇒ B
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 1
+# all accesses: 3
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.3086107130002347s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.9255961640028545s] Verification succeeded.
+"############################## rule09 ##############################"
+====> Slice(Broadcast(A)) ⇒ Broadcast(A)
+>>> Bool
+Verifying rule Slice(Broadcast(A)) ⇒ Broadcast(A)
+Verifying rule Slice(Broadcast(A)) ⇒ Broadcast(A)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Bool]: [0.14449699299984786s] Verification succeeded.
+>>> Int
+Verifying rule Slice(Broadcast(A)) ⇒ Broadcast(A)
+Verifying rule Slice(Broadcast(A)) ⇒ Broadcast(A)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.14765322499988542s] Verification succeeded.
+>>> Real
+Verifying rule Slice(Broadcast(A)) ⇒ Broadcast(A)
+Verifying rule Slice(Broadcast(A)) ⇒ Broadcast(A)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 0
+# all accesses: 1
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.1494001240007492s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.4415503420004825s] Verification succeeded.
+"############################## rule10 ##############################"
+====> Slice(Concat(A, B)) ⇒ Slice(A)
+>>> Bool
+Verifying rule Slice(Concat(A, B)) ⇒ Slice(A)
+Verifying rule Slice(Concat(A, B)) ⇒ Slice(A)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 1
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Bool]: [0.4360941699997056s] Verification succeeded.
+>>> Int
+Verifying rule Slice(Concat(A, B)) ⇒ Slice(A)
+Verifying rule Slice(Concat(A, B)) ⇒ Slice(A)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 1
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.43539865700040536s] Verification succeeded.
+>>> Real
+Verifying rule Slice(Concat(A, B)) ⇒ Slice(A)
+Verifying rule Slice(Concat(A, B)) ⇒ Slice(A)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 1
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.43155829699935566s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [1.3030511239994667s] Verification succeeded.
+"############################## rule11 ##############################"
+====> Slice(Concat(A, B)) ⇒ Slice(B)
+>>> Bool
+Verifying rule Slice(Concat(A, B)) ⇒ Slice(B)
+Verifying rule Slice(Concat(A, B)) ⇒ Slice(B)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 1
+# all accesses: 3
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Bool]: [0.34428741600095236s] Verification succeeded.
+>>> Int
+Verifying rule Slice(Concat(A, B)) ⇒ Slice(B)
+Verifying rule Slice(Concat(A, B)) ⇒ Slice(B)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 1
+# all accesses: 3
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.4068583709995437s] Verification succeeded.
+>>> Real
+Verifying rule Slice(Concat(A, B)) ⇒ Slice(B)
+Verifying rule Slice(Concat(A, B)) ⇒ Slice(B)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 1
+# all accesses: 3
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.36504505800076004s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [1.116190845001256s] Verification succeeded.
+"############################## rule12 ##############################"
+====> Slice(Concat(A, B, C)) ⇒ Slice(Concat(B, C))
+>>> Bool
+Verifying rule Slice(Concat(A, B, C)) ⇒ Slice(Concat(B, C))
+Verifying rule Slice(Concat(A, B, C)) ⇒ Slice(Concat(B, C))
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 3
+# all accesses: 5
+# filtered conditions: 2
+# filtered accesses: 3
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Bool]: [0.8420996559998457s] Verification succeeded.
+>>> Int
+Verifying rule Slice(Concat(A, B, C)) ⇒ Slice(Concat(B, C))
+Verifying rule Slice(Concat(A, B, C)) ⇒ Slice(Concat(B, C))
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 3
+# all accesses: 5
+# filtered conditions: 2
+# filtered accesses: 3
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.7467141699999047s] Verification succeeded.
+>>> Real
+Verifying rule Slice(Concat(A, B, C)) ⇒ Slice(Concat(B, C))
+Verifying rule Slice(Concat(A, B, C)) ⇒ Slice(Concat(B, C))
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 3
+# all accesses: 5
+# filtered conditions: 2
+# filtered accesses: 3
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.7345906310001737s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [2.323404456999924s] Verification succeeded.
+"############################## rule13 ##############################"
+====> Slice(Reverse(A, dims), start, stride, end) ⇒ Reverse(Slice(A, ...), dims)
+>>> Bool
+Verifying rule Slice(Reverse(A, dims), start, stride, end) ⇒ Reverse(Slice(A, ...), dims)
+Verifying rule Slice(Reverse(A, dims), start, stride, end) ⇒ Reverse(Slice(A, ...), dims)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+[FAIL-Bool]: [9.181836999960069e-2s] Verification failed with error: user error (Unexpected solver failure: SolvingError "fd:76: hClose: resource vanished (Broken pipe)\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:315:19 in ghc-internal:GHC.Internal.IO.Exception\n  ioException, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:319:20 in ghc-internal:GHC.Internal.IO.Exception\n\n")
+>>> Int
+Verifying rule Slice(Reverse(A, dims), start, stride, end) ⇒ Reverse(Slice(A, ...), dims)
+Verifying rule Slice(Reverse(A, dims), start, stride, end) ⇒ Reverse(Slice(A, ...), dims)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+[FAIL-Int]: [8.538446700003988e-2s] Verification failed with error: user error (Unexpected solver failure: SolvingError "fd:76: hClose: resource vanished (Broken pipe)\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:315:19 in ghc-internal:GHC.Internal.IO.Exception\n  ioException, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:319:20 in ghc-internal:GHC.Internal.IO.Exception\n\n")
+>>> Real
+Verifying rule Slice(Reverse(A, dims), start, stride, end) ⇒ Reverse(Slice(A, ...), dims)
+Verifying rule Slice(Reverse(A, dims), start, stride, end) ⇒ Reverse(Slice(A, ...), dims)
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+[FAIL-Real]: [9.291240499987907e-2s] Verification failed with error: user error (Unexpected solver failure: SolvingError "fd:76: hClose: resource vanished (Broken pipe)\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:315:19 in ghc-internal:GHC.Internal.IO.Exception\n  ioException, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:319:20 in ghc-internal:GHC.Internal.IO.Exception\n\n")
+>>> Overall
+[FAIL-Overall]: [0.27011524199951964s] Verification failed with error: user error (Unexpected solver failure: SolvingError "fd:76: hClose: resource vanished (Broken pipe)\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:315:19 in ghc-internal:GHC.Internal.IO.Exception\n  ioException, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:319:20 in ghc-internal:GHC.Internal.IO.Exception\n\n")

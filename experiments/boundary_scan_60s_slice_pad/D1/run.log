@@ -1,0 +1,52 @@
+"############################## boundary_D1_rule04 ##############################"
+====> Slice(Pad(A)) ⇒ A
+>>> Bool
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 1
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Bool]: [2.5389652989979368s] Verification succeeded.
+>>> Int
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 1
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [2.518370560999756s] Verification succeeded.
+>>> Real
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 1
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [2.4851287779965787s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [7.5424646379942715s] Verification succeeded.

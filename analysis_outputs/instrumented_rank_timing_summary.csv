@@ -1,0 +1,2 @@
+status,wall_seconds,max_rss_kb,bound_inference_elapsed_sec,task_count_started,task_count_ended,task_count_failed
+SUCCESS,43.60,82144,3.0401276090015017,8,8,0

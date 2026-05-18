@@ -1,0 +1,66 @@
+    90	  monitorMapOnFailure "newlow" (ByRClass spatial) newlow
+    91	  monitorMapOnFailure "newint" (ByRClass spatial) newint
+    92	  monitorMapOnFailure "newhigh" (ByRClass spatial) newhigh
+    93	  monitorMapOnFailure "rdilation" (ByRClass spatial) rdilation
+    94	
+    95	  rhs <-
+    96	    conv
+    97	      inputs
+    98	      weights
+    99	      ConvConfig
+   100	        { batchRClasses = [ByRClass batch],
+   101	          featureRClasses = [ByRClass feature],
+   102	          outputFeatureRClasses = [ByRClass output],
+   103	          strides = [spatial --> strides],
+   104	          contractingSIMaps =
+   105	            [feature --> siMapRhsFeature, spatial --> siMapRhsSpatial]
+   106	        }
+   107	      ConvPadding
+   108	        { low = [spatial --> newlow],
+   109	          ldilation = [spatial --> newint],
+   110	          high = [spatial --> newhigh],
+   111	          rdilation = [spatial --> rdilation]
+   112	        }
+   113	
+   114	  siRelation
+   115	    [siMapLhsFeature, siMapRhsFeature]
+   116	    $ \[vsiMapLhsFeature, vsiMapRhsFeature] ->
+   117	      vsiMapLhsFeature .== vsiMapRhsFeature
+   118	  siRelation
+   119	    [siMapLhsSpatial, siMapRhsSpatial]
+   120	    $ \[vsiMapLhsSpatial, vsiMapRhsSpatial] ->
+   121	      vsiMapLhsSpatial .== vsiMapRhsSpatial
+   122	  checkSIMap
+   123	    [siMapLhsFeature, siMapLhsSpatial]
+   124	    [siMapRhsFeature, siMapRhsSpatial]
+   125	  rewrite
+   126	    ( T.intercalate
+   127	        "\n"
+   128	        [ "Conv(Pad(input, innerLow, innerInt, innerHigh), weights, convLow, 1, convHigh, rdilation)",
+   129	          " ⇒ ",
+   130	          "Conv(input, weights, convLow + innerLow, innerInt + 1, convHigh + innerHigh, rdilation)"
+   131	        ]
+   132	    )
+   133	    lhs
+   134	    rhs
+   135	
+   136	rule01 :: forall a. NumRule a
+   137	rule01 _ = do
+   138	  [batch, feature, output, spatial] <-
+   139	    newRClasses ["batch", "feature", "output", "spatial"]
+   140	
+   141	  batchShape <- newMap "batchShape" batch
+   142	  featureShape <- newMap "featureShape" feature
+   143	  outputShape <- newMap "outputShape" output
+   144	  inputSpatialShape <- newMap "inputSpatialShape" spatial
+   145	  weightSpatialShape <- newMap "weightSpatialShape" spatial
+   146	
+   147	  inputs <-
+   148	    newTensor @a
+   149	      "inputs"
+   150	      [ batch --> batchShape,
+   151	        feature --> featureShape,
+   152	        spatial --> inputSpatialShape
+   153	      ]
+   154	  weights <-
+   155	    newTensor @a

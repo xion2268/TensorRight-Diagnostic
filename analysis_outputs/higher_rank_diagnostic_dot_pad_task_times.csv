@@ -1,0 +1,10 @@
+target,label,ndim,elapsed_seconds,is_manual_higher_rank_probe
+dot_rule01,Dot rule01,"fromList [(rclass0,1),(rclass2,1),(rclass1,1)]",0.4321076689993788,no
+dot_rule01,Dot rule01,"fromList [(rclass0,1),(rclass2,1),(rclass1,2)]",0.4162742150001577,no
+dot_rule01,Dot rule01,"fromList [(rclass0,1),(rclass2,2),(rclass1,1)]",0.4169043050023902,no
+dot_rule01,Dot rule01,"fromList [(rclass0,1),(rclass2,2),(rclass1,2)]",0.46748495800056844,no
+dot_rule01,Dot rule01,"fromList [(rclass0,1),(rclass2,1),(rclass1,1)]",0.4048887079989072,no
+dot_rule01,Dot rule01,"fromList [(rclass0,1),(rclass2,1),(rclass1,2)]",0.4164887280021503,no
+dot_rule01,Dot rule01,"fromList [(rclass0,1),(rclass2,2),(rclass1,1)]",0.4527179460019397,no
+dot_rule01,Dot rule01,"fromList [(rclass0,1),(rclass2,2),(rclass1,2)]",0.4741093209995597,no
+pad_rule02,Pad rule02,"fromList [(rclass0,1),(rclass1,1)]",274.14400707499954,no

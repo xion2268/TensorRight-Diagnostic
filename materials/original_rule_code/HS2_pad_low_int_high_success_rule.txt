@@ -1,0 +1,41 @@
+    25	  rewrite "Pad(A, val, 0_0_0) ⇒ A" lhs rhs
+    26	
+    27	rule02 :: forall a. AnyDTypeRule a
+    28	rule02 _ = do
+    29	  [rclass0, rclass1] <- newRClasses ["rclass0", "rclass1"]
+    30	  [rc0Size, rc0Low, rc0Int, rc0High] <-
+    31	    newMaps ["rc0Size", "rc0Low", "rc0Int", "rc0High"] rclass0
+    32	  [rc1Size, rc1Low, rc1Int, rc1High] <-
+    33	    newMaps ["rc1Size", "rc1Low", "rc1Int", "rc1High"] rclass1
+    34	
+    35	  tA <- newTensor @a "A" [rclass0 --> rc0Size, rclass1 --> rc1Size]
+    36	  lhs <-
+    37	    pad tA ("a" :: a) $
+    38	      Padding
+    39	        { low = [rclass0 --> rc0Low, rclass1 --> rc1Low],
+    40	          high = [rclass0 --> rc0High, rclass1 --> rc1High],
+    41	          interior = [rclass0 --> rc0Int, rclass1 --> rc1Int]
+    42	        }
+    43	  precondition [rc1Size] $ \[size1] -> size1 .== 1
+    44	
+    45	  rc1NewInt <- newConstMap "rc1NewInt" 0 rclass1
+    46	  rhs <-
+    47	    pad tA ("a" :: a) $
+    48	      Padding
+    49	        { low = [rclass0 --> rc0Low, rclass1 --> rc1Low],
+    50	          high = [rclass0 --> rc0High, rclass1 --> rc1High],
+    51	          interior = [rclass0 --> rc0Int, rclass1 --> rc1NewInt]
+    52	        }
+    53	
+    54	  rewrite "Pad(A, val, low_int_high) ⇒ Pad(A, val, low_0_high)" lhs rhs
+    55	
+    56	rule03 :: forall a. AnyDTypeRule a
+    57	rule03 _ = do
+    58	  [rclass0, rclass1, rclass2] <- newRClasses ["rclass0", "rclass1", "rclass2"]
+    59	  [rc0Size, rc0Low, rc0High, rc0Int] <-
+    60	    newMaps ["rc0Size", "rc0Low", "rc0High", "rc0Int"] rclass0
+    61	  [rc1Size, rc1Low, rc1High, rc1Int] <-
+    62	    newMaps ["rc1Size", "rc1Low", "rc1High", "rc1Int"] rclass1
+    63	  [rc2Size, rc2Low, rc2High, rc2Int] <-
+    64	    newMaps ["rc2Size", "rc2Low", "rc2high", "rc2Int"] rclass2
+    65	

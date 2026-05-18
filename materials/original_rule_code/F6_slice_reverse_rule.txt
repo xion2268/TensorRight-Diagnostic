@@ -1,0 +1,61 @@
+   360	  rc0EndRhs <- combineMap "rc0EndRhs" (\[e, a] -> e - a) [rc0End, rc0SizeA]
+   361	  rhs <-
+   362	    slice (concatTensor tB tC (ByRClass rclass0)) $
+   363	      Slice
+   364	        { start = [rclass0 --> rc0StartRhs, rclass1 --> rc1Start],
+   365	          end = [rclass0 --> rc0EndRhs, rclass1 --> rc1End],
+   366	          strides = [rclass0 --> rc0Stride, rclass1 --> rc1Stride]
+   367	        }
+   368	
+   369	  rewrite "Slice(Concat(A, B, C)) ⇒ Slice(Concat(B, C))" lhs rhs
+   370	
+   371	rule13 :: forall a. AnyDTypeRule a
+   372	rule13 _ = do
+   373	  [rclass0, rclass1] <- newRClasses ["rclass0", "rclass1"]
+   374	  [rc0Size, rc0Start, rc0End, rc0Stride] <-
+   375	    newMaps ["rc0Size", "rc0Start", "rc0End", "rc0Stride"] rclass0
+   376	  [rc1Size, rc1Start, rc1End, rc1Stride] <-
+   377	    newMaps ["rc1Size", "rc1Start", "rc1End", "rc1Stride"] rclass1
+   378	
+   379	  tA <- newTensor @a "A" [rclass0 --> rc0Size, rclass1 --> rc1Size]
+   380	  lhs <-
+   381	    slice (reverseTensor tA [ByRClass rclass0]) $
+   382	      Slice
+   383	        { start = [rclass0 --> rc0Start, rclass1 --> rc1Start],
+   384	          end = [rclass0 --> rc0End, rclass1 --> rc1End],
+   385	          strides = [rclass0 --> rc0Stride, rclass1 --> rc1Stride]
+   386	        }
+   387	
+   388	  let find_nth s e = divOr 0 (e - s - 1)
+   389	  let new_start sz s e p = (sz - s) - (p * find_nth s e p + 1)
+   390	  let new_end sz s = sz - s
+   391	
+   392	  rcStartRhs <-
+   393	    combineMap "rcStartRhs" (\[sz, s, e, p] -> new_start sz s e p) [rc0Size, rc0Start, rc0End, rc0Stride]
+   394	  rcEndRhs <-
+   395	    combineMap "rcEndRhs" (\[sz, s] -> new_end sz s) [rc0Size, rc0Start]
+   396	  rhs <-
+   397	    reverseTensor
+   398	      ( slice tA $
+   399	          Slice
+   400	            { start = [rclass0 --> rcStartRhs, rclass1 --> rc1Start],
+   401	              end = [rclass0 --> rcEndRhs, rclass1 --> rc1End],
+   402	              strides = [rclass0 --> rc0Stride, rclass1 --> rc1Stride]
+   403	            }
+   404	      )
+   405	      [ByRClass rclass0]
+   406	
+   407	  rewrite "Slice(Reverse(A, dims), start, stride, end) ⇒ Reverse(Slice(A, ...), dims)" lhs rhs
+   408	
+   409	main :: IO ()
+   410	main = do
+   411	  print "############################## rule01 ##############################"
+   412	  verifyAnyDTypeDSL rule01
+   413	  print "############################## rule02 ##############################"
+   414	  verifyAnyDTypeDSL rule02
+   415	  print "############################## rule03 ##############################"
+   416	  verifyAnyDTypeDSL rule03
+   417	  print "############################## rule04 ##############################"
+   418	  verifyAnyDTypeDSLWith cvc5 rule04
+   419	  print "############################## rule05 ##############################"
+   420	  verifyAnyDTypeDSL rule05

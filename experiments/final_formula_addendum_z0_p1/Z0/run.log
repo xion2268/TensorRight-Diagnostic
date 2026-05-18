@@ -1,0 +1,82 @@
+"############################## final_formula_Z0_rule04 ##############################"
+====> Slice(Pad(A)) ⇒ A
+>>> Bool
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 1
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=0.16191946599792573s
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=8.22538229986094e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=5.1487877000909066e-2s
+  Pre-condition rules out all valid inputs (Or the rule is symbolically invalid).
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=5.7127453001157846e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.19392463300027885s
+[SUCCESS-Bool]: [0.36044209299871s] Verification succeeded.
+>>> Int
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 1
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=4.537638900001184e-2s
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=7.194862500182353e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=4.559447999781696e-2s
+  Pre-condition rules out all valid inputs (Or the rule is symbolically invalid).
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=4.9105568999948446e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.1691603910003323s
+[SUCCESS-Int]: [0.21607071200196515s] Verification succeeded.
+>>> Real
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 1
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=7.938914500118699e-2s
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=6.648140999823227e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check
+[STAGE-END]: precondition-valid-input-check, elapsed=4.551707499922486e-2s
+  Pre-condition rules out all valid inputs (Or the rule is symbolically invalid).
+[STAGE-START]: main-left-to-right-check
+[STAGE-END]: main-left-to-right-check, elapsed=4.973320999852149e-2s
+  Verified forall left si exists right si.
+[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.16422586200133082s
+[SUCCESS-Real]: [0.24496929499946418s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.8214821000001393s] Verification succeeded.

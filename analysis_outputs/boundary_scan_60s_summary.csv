@@ -1,0 +1,6 @@
+variant,description,status,build_exit_code,run_exit_code,wall_seconds,max_rss_kb,success_overall_runtime_sec,all_conditions_seq,all_accesses_seq,filtered_conditions_seq,filtered_accesses_seq,bounded_tasks_seq,inferred_bounds_seq,transcript_exists
+D0,Baseline,SUCCESS_60S,0,0,7.89,82812,7.5066233329998795,1; 1; 1,2; 2; 2,1; 1; 1,1; 1; 1,1; 1; 1,"fromList [(rclass,1)] | fromList [(rclass,1)] | fromList [(rclass,1)] | fromList [(rclass,1)] | fromList [(rclass,1)] | fromList [(rclass,1)]",yes
+D1,newMap(rcSize) + sz>=1,SUCCESS_60S,0,0,8.44,82800,7.5424646379942715,1; 1; 1,2; 2; 2,1; 1; 1,1; 1; 1,1; 1; 1,"fromList [(rclass,1)] | fromList [(rclass,1)] | fromList [(rclass,1)] | fromList [(rclass,1)] | fromList [(rclass,1)] | fromList [(rclass,1)]",yes
+D2,newMap(rcSize) + sz>=0,TIMEOUT_60S,0,124,59.08,82692,,,,,,,,yes
+D3,"newMap(rcSize), no size lower bound",TIMEOUT_60S,0,124,59.06,82796,,,,,,,,yes
+H1,remove explicit rcHigh>=0,TIMEOUT_60S,0,124,59.06,82584,,,,,,,,yes

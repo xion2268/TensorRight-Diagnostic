@@ -1,0 +1,146 @@
+tensor-right-0.1.0.0: unregistering (components added: exe:rules-xla-conv)
+tensor-right> build (lib + exe) with ghc-9.10.1
+Preprocessing library for tensor-right-0.1.0.0...
+Building library for tensor-right-0.1.0.0...
+[11 of 21] Compiling TensorRight.Internal.Core.Verify [Source file changed]
+Preprocessing executable 'rules-xla-conv' for tensor-right-0.1.0.0...
+Building executable 'rules-xla-conv' for tensor-right-0.1.0.0...
+[3 of 3] Linking .stack-work/dist/x86_64-linux-tinfo6/ghc-9.10.1/build/rules-xla-conv/rules-xla-conv [Library changed]
+tensor-right> copy/register
+Installing library in /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/.stack-work/install/x86_64-linux-tinfo6/c77e311363b1ed640c7ff7b1f6e8c2ced9051d57ef761ff538c7a4939fffff1d/9.10.1/lib/x86_64-linux-ghc-9.10.1-abbb/tensor-right-0.1.0.0-2pCnxPbV3LpLiWmyWQFNzN
+Installing executable rules-xla-conv in /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/.stack-work/install/x86_64-linux-tinfo6/c77e311363b1ed640c7ff7b1f6e8c2ced9051d57ef761ff538c7a4939fffff1d/9.10.1/bin
+Registering library for tensor-right-0.1.0.0...
+"############################## rule00 ##############################"
+====> Conv(Pad(input, innerLow, innerInt, innerHigh), weights, convLow, 1, convHigh, rdilation)
+ ⇒ 
+Conv(input, weights, convLow + innerLow, innerInt + 1, convHigh + innerHigh, rdilation)
+>>> Int
+Verifying rule Conv(Pad(input, innerLow, innerInt, innerHigh), weights, convLow, 1, convHigh, rdilation)
+ ⇒ 
+Conv(input, weights, convLow + innerLow, innerInt + 1, convHigh + innerHigh, rdilation)
+Verifying rule Conv(Pad(input, innerLow, innerInt, innerHigh), weights, convLow, 1, convHigh, rdilation)
+ ⇒ 
+Conv(input, weights, convLow + innerLow, innerInt + 1, convHigh + innerHigh, rdilation)
+Verifying with ndim: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+# all conditions: 2
+# all accesses: 4
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+[INFO-Int]: Inferred bounds: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+  Verified forall right si exists left si.
+[SUCCESS-Int]: [11.981362771999557s] Verification succeeded.
+>>> Real
+Verifying rule Conv(Pad(input, innerLow, innerInt, innerHigh), weights, convLow, 1, convHigh, rdilation)
+ ⇒ 
+Conv(input, weights, convLow + innerLow, innerInt + 1, convHigh + innerHigh, rdilation)
+Verifying rule Conv(Pad(input, innerLow, innerInt, innerHigh), weights, convLow, 1, convHigh, rdilation)
+ ⇒ 
+Conv(input, weights, convLow + innerLow, innerInt + 1, convHigh + innerHigh, rdilation)
+Verifying with ndim: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+# all conditions: 2
+# all accesses: 4
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+[INFO-Real]: Inferred bounds: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+  Verified forall right si exists left si.
+[SUCCESS-Real]: [11.627792477000185s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [23.60915524899974s] Verification succeeded.
+"############################## rule01 ##############################"
+====> Conv(input, Pad(weights, 0, innerInt, 0), stride=1, convLow, ldilation, convHigh, 1)
+ ⇒ 
+Conv(input, weights, stride=1, convLow, ldilation, convHigh, innerInt + 1)
+>>> Int
+Verifying rule Conv(input, Pad(weights, 0, innerInt, 0), stride=1, convLow, ldilation, convHigh, 1)
+ ⇒ 
+Conv(input, weights, stride=1, convLow, ldilation, convHigh, innerInt + 1)
+Verifying rule Conv(input, Pad(weights, 0, innerInt, 0), stride=1, convLow, ldilation, convHigh, 1)
+ ⇒ 
+Conv(input, weights, stride=1, convLow, ldilation, convHigh, innerInt + 1)
+Verifying with ndim: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+# all conditions: 2
+# all accesses: 4
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+[INFO-Int]: Inferred bounds: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+  Verified forall right si exists left si.
+[SUCCESS-Int]: [3.4620328869987134s] Verification succeeded.
+>>> Real
+Verifying rule Conv(input, Pad(weights, 0, innerInt, 0), stride=1, convLow, ldilation, convHigh, 1)
+ ⇒ 
+Conv(input, weights, stride=1, convLow, ldilation, convHigh, innerInt + 1)
+Verifying rule Conv(input, Pad(weights, 0, innerInt, 0), stride=1, convLow, ldilation, convHigh, 1)
+ ⇒ 
+Conv(input, weights, stride=1, convLow, ldilation, convHigh, innerInt + 1)
+Verifying with ndim: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+# all conditions: 2
+# all accesses: 4
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+[INFO-Real]: Inferred bounds: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(batch,1),(output,1),(feature,1),(spatial,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+  Verified forall right si exists left si.
+[SUCCESS-Real]: [3.4764405070000066s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [6.93847339399872s] Verification succeeded.
+"############################## rule03 ##############################"
+====> Conv(A,B) ⇒ Dot(A, B)
+>>> Int
+Verifying rule Conv(A,B) ⇒ Dot(A, B)
+Verifying rule Conv(A,B) ⇒ Dot(A, B)
+Verifying with ndim: fromList [(batch,1),(output,1),(feature,1),(spatialTrivial,1),(spatialOne,1)]
+# all conditions: 1
+# all accesses: 4
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(batch,1),(output,1),(feature,1),(spatialTrivial,1),(spatialOne,1)]
+[INFO-Int]: Inferred bounds: fromList [(batch,1),(output,1),(feature,1),(spatialTrivial,1),(spatialOne,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(batch,1),(output,1),(feature,1),(spatialTrivial,1),(spatialOne,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+  Verified forall right si exists left si.
+[SUCCESS-Int]: [2.8149041590004344s] Verification succeeded.
+>>> Real
+Verifying rule Conv(A,B) ⇒ Dot(A, B)
+Verifying rule Conv(A,B) ⇒ Dot(A, B)
+Verifying with ndim: fromList [(batch,1),(output,1),(feature,1),(spatialTrivial,1),(spatialOne,1)]
+# all conditions: 1
+# all accesses: 4
+# filtered conditions: 1
+# filtered accesses: 2
+Inferred bounds: fromList [(batch,1),(output,1),(feature,1),(spatialTrivial,1),(spatialOne,1)]
+[INFO-Real]: Inferred bounds: fromList [(batch,1),(output,1),(feature,1),(spatialTrivial,1),(spatialOne,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(batch,1),(output,1),(feature,1),(spatialTrivial,1),(spatialOne,1)]
+  Pre-condition is stronger than needed.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+  Verified forall right si exists left si.
+[SUCCESS-Real]: [2.830137090999415s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [5.645041249999849s] Verification succeeded.

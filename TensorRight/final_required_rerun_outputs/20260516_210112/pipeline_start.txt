@@ -1,0 +1,5 @@
+TensorRight final required rerun
+Run ID: 20260516_210112
+Repository: /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight
+Output root: /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/final_required_rerun_outputs/20260516_210112
+Started at: 2026-05-16T21:01:12-05:00

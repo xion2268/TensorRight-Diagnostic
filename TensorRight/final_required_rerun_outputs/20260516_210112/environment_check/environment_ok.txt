@@ -1,0 +1,5 @@
+Environment OK.
+poly-enabled cvc5: /home/danda/tools/cvc5-poly-install/bin/cvc5
+z3: /usr/bin/z3
+stack: /usr/local/bin/stack
+python3: /usr/bin/python3

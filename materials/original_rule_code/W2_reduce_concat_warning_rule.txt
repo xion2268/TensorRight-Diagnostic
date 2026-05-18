@@ -1,0 +1,41 @@
+    55	          )
+    56	          ( broadcast
+    57	              (reduce tY [concatRClass --> lhsSIInnerY])
+    58	              [concatRClass --> singletonConcat]
+    59	          )
+    60	          (ByRClass concatRClass)
+    61	      )
+    62	      [concatRClass --> lhsSIOuter]
+    63	  rhs <- reduce (concatTensor tX tY (ByRClass concatRClass)) [concatRClass --> rhsSI]
+    64	  monitorMapOnFailure "concatSize0" (ByRClass concatRClass) concatSize0
+    65	  monitorMapOnFailure "concatSize1" (ByRClass concatRClass) concatSize1
+    66	  monitorMapOnFailure "lhsSIInnerX" (ByRClass concatRClass) lhsSIInnerX
+    67	  monitorMapOnFailure "lhsSIInnerY" (ByRClass concatRClass) lhsSIInnerY
+    68	  monitorMapOnFailure "lhsSIOuter" (ByRClass concatRClass) lhsSIOuter
+    69	
+    70	  siRelation [lhsSIInnerX, lhsSIInnerY, lhsSIOuter, rhsSI, concatSize0, concatSize1] $
+    71	    \[lhsSIInnerX, lhsSIInnerY, lhsSIOuter, rhsSI, concatSize0, concatSize1] ->
+    72	      (lhsSIInnerX .>= 0 .&& lhsSIInnerX .< concatSize0)
+    73	        .&& (lhsSIInnerY .>= 0 .&& lhsSIInnerY .< concatSize1)
+    74	        .&& (lhsSIOuter .== 0 .|| lhsSIOuter .== 1)
+    75	        .&& symIte
+    76	          (lhsSIOuter .== 0)
+    77	          (lhsSIInnerX .== rhsSI)
+    78	          (concatSize0 + lhsSIInnerY .== rhsSI)
+    79	  checkSIMap [lhsSIInnerX, lhsSIInnerY, lhsSIOuter] [rhsSI]
+    80	  rewrite "Reduce(Concat(Reduce(X), Reduce(Y))) ⇒ Reduce(Concat(X,Y))" lhs rhs
+    81	
+    82	rule03 :: forall a. NumRule a
+    83	rule03 _ = do
+    84	  [reductionRClass, rclass1] <- newRClasses ["reductionRClass", "rclass1"]
+    85	  [reductionSize] <- newMaps ["reductionSize"] reductionRClass
+    86	  [lhsSI, rhsSI] <- newMaps ["lhsSI", "rhsSI"] reductionRClass
+    87	  [otherSize] <- newMaps ["otherSize"] rclass1
+    88	  x <- newTensor @a "x" [reductionRClass --> reductionSize, rclass1 --> otherSize]
+    89	  lhs <-
+    90	    numBinOp
+    91	      Mul
+    92	      (constant @a "a" [rclass1 --> otherSize])
+    93	      (reduce x [reductionRClass --> lhsSI])
+    94	  rhs <-
+    95	    reduce

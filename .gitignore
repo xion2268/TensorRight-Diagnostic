@@ -1,0 +1,17 @@
+# Haskell / Stack
+**/.stack-work/
+*.hi
+*.o
+
+# Python
+**/__pycache__/
+*.pyc
+
+# Temporary archives and local-only bundles
+**/*outputs_for_review.zip
+**/TensorRight.zip
+**/.DS_Store
+
+# Optional local solver build trees if copied by mistake
+cvc5*/
+libpoly*/

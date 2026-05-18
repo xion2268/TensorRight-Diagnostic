@@ -1,0 +1,18 @@
+success
+success
+success
+success
+success
+success
+success
+success
+success
+success
+success
+success
+success
+success
+success
+success
+success
+(error "Error in option parsing: Cannot use --nl-cov without configuring with --poly.")

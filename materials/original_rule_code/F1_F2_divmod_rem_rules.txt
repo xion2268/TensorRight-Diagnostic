@@ -1,0 +1,56 @@
+    60	  lhs <- numBinOp Rem (numBinOp Rem tA tB) tB
+    61	  rhs <- numBinOp Rem tA tB
+    62	  rewrite "Rem(Rem(A, B), B) ⇒ Rem(A, B)" lhs rhs
+    63	
+    64	rule06 :: DSLContext Rewrite
+    65	rule06 = do
+    66	  [rclass0, rclass1] <- newRClasses ["rclass0", "rclass1"]
+    67	  rc0Size <- newMap "rc0Size" rclass0
+    68	  rc1Size <- newMap "rc1Size" rclass1
+    69	
+    70	  const <- constant @TensorInt "c" [rclass0 --> rc0Size, rclass1 --> rc1Size]
+    71	  lhs <- numBinOp Rem (iota [rclass0 --> rc0Size, rclass1 --> rc1Size] (ByRClass rclass0)) const
+    72	  precondition [rc0Size] $ \[s] -> s .<= "c"
+    73	
+    74	  rhs <- iota [rclass0 --> rc0Size, rclass1 --> rc1Size] (ByRClass rclass0)
+    75	  rewrite "Rem(Iota, Const) ⇒ Iota" lhs rhs
+    76	
+    77	rule07 :: DSLContext Rewrite
+    78	rule07 = do
+    79	  [rclass0, rclass1] <- newRClasses ["rclass0", "rclass1"]
+    80	  rc0Size <- newMap "rc0Size" rclass0
+    81	  rc1Size <- newMap "rc1Size" rclass1
+    82	
+    83	  let c = "c" :: SymInteger
+    84	  const <- constant @TensorInt (nonInf c) [rclass0 --> rc0Size, rclass1 --> rc1Size]
+    85	  lhs <- numBinOp Rem (numBinOp Add (iota [rclass0 --> rc0Size, rclass1 --> rc1Size] (ByRClass rclass0)) const) const
+    86	  precondition [rc0Size] $ \[s] -> c .>= 0
+    87	
+    88	  rhs <- numBinOp Rem (iota [rclass0 --> rc0Size, rclass1 --> rc1Size] (ByRClass rclass0)) const
+    89	  rewrite "Rem(Add(Iota, Const), Const) ⇒ Rem(Iota, Const)" lhs rhs
+    90	
+    91	rule08 :: DSLContext Rewrite
+    92	rule08 = do
+    93	  rclass <- newRClass "rclass"
+    94	  map <- newMap "map" rclass
+    95	  let xv = "x" :: SymInteger
+    96	  let nv = "n" :: SymInteger
+    97	  x <- constant @TensorInt (nonInf xv) [rclass --> map]
+    98	  n <- constant @TensorInt (nonInf nv) [rclass --> map]
+    99	  lhs <- numBinOp Rem (numBinOp Add x n) n
+   100	  rhs <- numBinOp Rem x n
+   101	  precondition [map] $ \[m] ->
+   102	    symIte (xv .>= 0) (xv + nv .>= 0) (xv + nv .< 0)
+   103	  rewrite "Rem(Add(X, Const), Const) ⇒ Rem(X, Const)" lhs rhs
+   104	
+   105	main :: IO ()
+   106	main = do
+   107	  print "############################## rule01 ##############################"
+   108	  verifyNumDSL rule01
+   109	  print "############################## rule02 ##############################"
+   110	  verifyDSL rule02
+   111	  print "############################## rule03 ##############################"
+   112	  verifyDSL rule03
+   113	  print "############################## rule04 ##############################"
+   114	  verifyDSL rule04
+   115	  print "############################## rule05 ##############################"

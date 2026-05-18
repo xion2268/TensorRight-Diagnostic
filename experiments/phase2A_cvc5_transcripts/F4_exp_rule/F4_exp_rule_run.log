@@ -1,0 +1,349 @@
+tensor-right> build (lib + exe) with ghc-9.10.1
+Preprocessing library for tensor-right-0.1.0.0...
+Building library for tensor-right-0.1.0.0...
+Preprocessing executable 'rules-xla-mul' for tensor-right-0.1.0.0...
+Building executable 'rules-xla-mul' for tensor-right-0.1.0.0...
+[1 of 2] Compiling Main [Source file changed]
+[3 of 3] Linking .stack-work/dist/x86_64-linux-tinfo6/ghc-9.10.1/build/rules-xla-mul/rules-xla-mul [Objects changed]
+tensor-right> copy/register
+Installing library in /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/.stack-work/install/x86_64-linux-tinfo6/c77e311363b1ed640c7ff7b1f6e8c2ced9051d57ef761ff538c7a4939fffff1d/9.10.1/lib/x86_64-linux-ghc-9.10.1-abbb/tensor-right-0.1.0.0-2pCnxPbV3LpLiWmyWQFNzN
+Installing executable rules-xla-mul in /mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/.stack-work/install/x86_64-linux-tinfo6/c77e311363b1ed640c7ff7b1f6e8c2ced9051d57ef761ff538c7a4939fffff1d/9.10.1/bin
+Registering library for tensor-right-0.1.0.0...
+"############################## rule01 ##############################"
+====> Mul(A, 1) ⇒ A
+>>> Int
+Verifying rule Mul(A, 1) ⇒ A
+Verifying rule Mul(A, 1) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.19738053299988678s] Verification succeeded.
+>>> Real
+Verifying rule Mul(A, 1) ⇒ A
+Verifying rule Mul(A, 1) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 1
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [9.721716599960928e-2s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.29459769899949606s] Verification succeeded.
+"############################## rule02 ##############################"
+====> Mul(1, A) ⇒ A
+>>> Int
+Verifying rule Mul(1, A) ⇒ A
+Verifying rule Mul(1, A) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [8.922375499969348e-2s] Verification succeeded.
+>>> Real
+Verifying rule Mul(1, A) ⇒ A
+Verifying rule Mul(1, A) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 1
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [9.513345900086279e-2s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.18435721400055627s] Verification succeeded.
+"############################## rule03 ##############################"
+====> Mul(A, 0) ⇒ 0
+>>> Int
+Verifying rule Mul(A, 0) ⇒ 0
+Verifying rule Mul(A, 0) ⇒ 0
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [8.709789599924989e-2s] Verification succeeded.
+>>> Real
+Verifying rule Mul(A, 0) ⇒ 0
+Verifying rule Mul(A, 0) ⇒ 0
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [8.928054600073665e-2s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.17637844199998653s] Verification succeeded.
+"############################## rule04 ##############################"
+====> Mul(0, A) ⇒ 0
+>>> Int
+Verifying rule Mul(0, A) ⇒ 0
+Verifying rule Mul(0, A) ⇒ 0
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [8.803411899862112e-2s] Verification succeeded.
+>>> Real
+Verifying rule Mul(0, A) ⇒ 0
+Verifying rule Mul(0, A) ⇒ 0
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 0
+# filtered conditions: 0
+# filtered accesses: 0
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [9.158475500044005e-2s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.17961887399906118s] Verification succeeded.
+"############################## rule05 ##############################"
+====> Mul(Mul(A, Const1), Mul(B, Const2)) ⇒ Mul(Mul(A, B), Mul(Const1, Const2))
+>>> Int
+Verifying rule Mul(Mul(A, Const1), Mul(B, Const2)) ⇒ Mul(Mul(A, B), Mul(Const1, Const2))
+Verifying rule Mul(Mul(A, Const1), Mul(B, Const2)) ⇒ Mul(Mul(A, B), Mul(Const1, Const2))
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [9.914999499960686e-2s] Verification succeeded.
+>>> Real
+Verifying rule Mul(Mul(A, Const1), Mul(B, Const2)) ⇒ Mul(Mul(A, B), Mul(Const1, Const2))
+Verifying rule Mul(Mul(A, Const1), Mul(B, Const2)) ⇒ Mul(Mul(A, B), Mul(Const1, Const2))
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.10222680900005798s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.20137680399966484s] Verification succeeded.
+"############################## rule06 ##############################"
+====> Mul(Mul(A, Const1), Const2) ⇒ Mul(A, Mul(Const1, Const2))
+>>> Int
+Verifying rule Mul(Mul(A, Const1), Const2) ⇒ Mul(A, Mul(Const1, Const2))
+Verifying rule Mul(Mul(A, Const1), Const2) ⇒ Mul(A, Mul(Const1, Const2))
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 1
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [9.571316800065688e-2s] Verification succeeded.
+>>> Real
+Verifying rule Mul(Mul(A, Const1), Const2) ⇒ Mul(A, Mul(Const1, Const2))
+Verifying rule Mul(Mul(A, Const1), Const2) ⇒ Mul(A, Mul(Const1, Const2))
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 1
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [9.625619700091192e-2s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.1919693650015688s] Verification succeeded.
+"############################## rule07 ##############################"
+====> Mul(Mul(A, Const1), Broadcast(B)) ⇒ Mul(Broadcast(Mul(B, Const1), A))
+>>> Int
+Verifying rule Mul(Mul(A, Const1), Broadcast(B)) ⇒ Mul(Broadcast(Mul(B, Const1), A))
+Verifying rule Mul(Mul(A, Const1), Broadcast(B)) ⇒ Mul(Broadcast(Mul(B, Const1), A))
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.1357829850003327s] Verification succeeded.
+>>> Real
+Verifying rule Mul(Mul(A, Const1), Broadcast(B)) ⇒ Mul(Broadcast(Mul(B, Const1), A))
+Verifying rule Mul(Mul(A, Const1), Broadcast(B)) ⇒ Mul(Broadcast(Mul(B, Const1), A))
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass0,1),(rclass1,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass0,1),(rclass1,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.10139785300088988s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.23718083800122258s] Verification succeeded.
+"############################## rule08 ##############################"
+====> Add(Mul(A, C), Mul(B, C)) ⇒ Mul(Add(A, B), C)
+>>> Int
+Verifying rule Add(Mul(A, C), Mul(B, C)) ⇒ Mul(Add(A, B), C)
+Verifying rule Add(Mul(A, C), Mul(B, C)) ⇒ Mul(Add(A, B), C)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 3
+# filtered conditions: 0
+# filtered accesses: 3
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [0.1072317230009503s] Verification succeeded.
+>>> Real
+Verifying rule Add(Mul(A, C), Mul(B, C)) ⇒ Mul(Add(A, B), C)
+Verifying rule Add(Mul(A, C), Mul(B, C)) ⇒ Mul(Add(A, B), C)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 3
+# filtered conditions: 0
+# filtered accesses: 3
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [9.686741400037135e-2s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.20409913700132165s] Verification succeeded.
+"############################## rule09 ##############################"
+====> Mul(Abs(A), Abs(A)) ⇒ Mul(A, A)
+>>> Int
+Verifying rule Mul(Abs(A), Abs(A)) ⇒ Mul(A, A)
+Verifying rule Mul(Abs(A), Abs(A)) ⇒ Mul(A, A)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 1
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Int]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Int]: [9.907536799983063e-2s] Verification succeeded.
+>>> Real
+Verifying rule Mul(Abs(A), Abs(A)) ⇒ Mul(A, A)
+Verifying rule Mul(Abs(A), Abs(A)) ⇒ Mul(A, A)
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 1
+# filtered conditions: 0
+# filtered accesses: 1
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Real]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+  Pre-condition is weakest.
+  Pre-condition allows at least one valid input, on which LHS=RHS.
+  Verified forall left si exists right si.
+[SUCCESS-Real]: [0.10049704799894243s] Verification succeeded.
+>>> Overall
+[SUCCESS-Overall]: [0.19957241599877307s] Verification succeeded.
+"############################## rule10 ##############################"
+====> Mul(Exp(A), Exp(B)) ⇒ Exp(Add(A, B))
+Verifying rule Mul(Exp(A), Exp(B)) ⇒ Exp(Add(A, B))
+Verifying rule Mul(Exp(A), Exp(B)) ⇒ Exp(Add(A, B))
+Verifying with ndim: fromList [(rclass,1)]
+# all conditions: 0
+# all accesses: 2
+# filtered conditions: 0
+# filtered accesses: 2
+Inferred bounds: fromList [(rclass,1)]
+[INFO]: Inferred bounds: fromList [(rclass,1)]
+[INFO]: Number of bounded verification tasks: 1
+Verifying with ndim: fromList [(rclass,1)]
+[FAIL]: [6.569924299947161e-2s] Verification failed with error: user error (  Solver failed with error: SolvingError "fd:76: hClose: resource vanished (Broken pipe)\nHasCallStack backtrace:\n  collectBacktraces, called at libraries/ghc-internal/src/GHC/Internal/Exception.hs:92:13 in ghc-internal:GHC.Internal.Exception\n  toExceptionWithBacktrace, called at libraries/ghc-internal/src/GHC/Internal/IO.hs:260:11 in ghc-internal:GHC.Internal.IO\n  throwIO, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:315:19 in ghc-internal:GHC.Internal.IO.Exception\n  ioException, called at libraries/ghc-internal/src/GHC/Internal/IO/Exception.hs:319:20 in ghc-internal:GHC.Internal.IO.Exception\n\n")

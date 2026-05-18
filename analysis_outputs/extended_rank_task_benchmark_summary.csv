@@ -1,0 +1,5 @@
+module,status,run_exit_code,wall_seconds,max_rss_kb,bound_inference_events,bound_inference_total_seconds,task_end_events,task_total_seconds,stage_end_events
+dot,COMPLETED,0,8.04,90752,12,1.3148801469978935,18,5.861062275009317,108
+pad,COMPLETED,0,16.22,93568,12,3.5057885319984052,21,11.820029853999586,63
+reduce,COMPLETED,0,9.31,92032,16,3.472364392986492,18,4.905989048995252,120
+dyupslice,COMPLETED,0,5.40,82692,11,1.3054000430092856,17,3.1787054929991427,51

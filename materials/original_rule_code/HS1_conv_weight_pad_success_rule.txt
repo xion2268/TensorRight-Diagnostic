@@ -1,0 +1,51 @@
+   200	
+   201	  rhs <-
+   202	    conv
+   203	      inputs
+   204	      weights
+   205	      ConvConfig
+   206	        { batchRClasses = [ByRClass batch],
+   207	          featureRClasses = [ByRClass feature],
+   208	          outputFeatureRClasses = [ByRClass output],
+   209	          strides = [spatial --> strides],
+   210	          contractingSIMaps =
+   211	            [feature --> siMapRhsFeature, spatial --> siMapRhsSpatial]
+   212	        }
+   213	      ConvPadding
+   214	        { low = [spatial --> convLow],
+   215	          ldilation = [spatial --> ldilation],
+   216	          high = [spatial --> convHigh],
+   217	          rdilation = [spatial --> rhsRdilation]
+   218	        }
+   219	
+   220	  siRelation
+   221	    [siMapLhsFeature, siMapRhsFeature]
+   222	    $ \[vsiMapLhsFeature, vsiMapRhsFeature] -> vsiMapLhsFeature .== vsiMapRhsFeature
+   223	  siRelation
+   224	    [siMapLhsSpatial, siMapRhsSpatial]
+   225	    $ \[vsiMapLhsSpatial, vsiMapRhsSpatial] -> vsiMapLhsSpatial .== vsiMapRhsSpatial
+   226	  checkSIMap
+   227	    [siMapLhsFeature, siMapLhsSpatial]
+   228	    [siMapRhsFeature, siMapRhsSpatial]
+   229	  rewrite
+   230	    ( T.intercalate
+   231	        "\n"
+   232	        [ "Conv(input, Pad(weights, 0, innerInt, 0), stride=1, convLow, ldilation, convHigh, 1)",
+   233	          " ⇒ ",
+   234	          "Conv(input, weights, stride=1, convLow, ldilation, convHigh, innerInt + 1)"
+   235	        ]
+   236	    )
+   237	    lhs
+   238	    rhs
+   239	
+   240	{-
+   241	-- Skipped because the set being reduced in lhs and rhs are different
+   242	rule02 :: forall a. NumRule a
+   243	rule02 _ = do
+   244	  [batch, feature, output, spatial] <-
+   245	    newRClasses ["batch", "feature", "output", "spatial"]
+   246	
+   247	  batchShape <- newMap "batchShape" batch
+   248	  featureShape <- newMap "featureShape" feature
+   249	  outputShape <- newMap "outputShape" output
+   250	  inputSpatialShape <- newMap "inputSpatialShape" spatial

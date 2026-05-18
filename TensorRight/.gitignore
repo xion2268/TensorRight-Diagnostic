@@ -1,0 +1,5 @@
+result.txt
+*.pdf
+.stack-work/
+.envrc
+.direnv

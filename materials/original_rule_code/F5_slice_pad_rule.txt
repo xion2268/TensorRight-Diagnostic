@@ -1,0 +1,51 @@
+    75	
+    76	rule04 :: forall a. AnyDTypeRule a
+    77	rule04 _ = do
+    78	  rclass <- newRClass "rclass"
+    79	  [rcStart, rcEnd, rcStride] <-
+    80	    newMaps ["rcStart", "rcEnd", "rcStride"] rclass
+    81	  -- TODO: Making `rcSize` a map instead of a non-negative map leads to a
+    82	  -- TIMEOUT
+    83	  [rcSize, rcLow, rcHigh, rcInt] <-
+    84	    newNonNegMaps ["rcSize", "rcLow", "rcHigh", "rcInt"] rclass
+    85	  tA <- newTensor @a "A" [rclass --> rcSize]
+    86	
+    87	  lhs <-
+    88	    slice
+    89	      ( pad tA ("a" :: a) $
+    90	          Padding
+    91	            { low = [rclass --> rcLow],
+    92	              interior = [rclass --> rcInt],
+    93	              high = [rclass --> rcHigh]
+    94	            }
+    95	      )
+    96	      $ Slice
+    97	        { start = [rclass --> rcStart],
+    98	          end = [rclass --> rcEnd],
+    99	          strides = [rclass --> rcStride]
+   100	        }
+   101	  precondition [rcStart, rcLow] $ \[s, l] -> s .== l
+   102	  precondition [rcStride, rcInt] $ \[p, i] -> p .== i + 1
+   103	  precondition [rcSize, rcLow, rcInt, rcEnd] $
+   104	    \[sz, l, i, e] -> e .== sz + l + (sz - 1) * i
+   105	  -- TODO: The following precondition is not required since it is already
+   106	  -- implied by `highMap` being non-negative. However, removing it leads to
+   107	  -- a TIMEOUT
+   108	  precondition [rcHigh] $ \[h] -> h .>= 0
+   109	
+   110	  let rhs = tA
+   111	  rewrite "Slice(Pad(A)) ⇒ A" lhs rhs
+   112	
+   113	rule05 :: forall a. AnyDTypeRule a
+   114	rule05 _ = do
+   115	  rclass <- newRClass "rclass"
+   116	  [rcSize, rcEnd, rcStride, rcLow, rcHigh] <-
+   117	    newMaps ["rcSize", "rcEnd", "rcStride", "rcLow", "rcHigh"] rclass
+   118	  [startMap, intMap] <- newNonNegMaps ["startMap", "intMap"] rclass
+   119	  tA <- newTensor @a "A" [rclass --> rcSize]
+   120	
+   121	  lhs <-
+   122	    slice
+   123	      ( pad tA ("a" :: a) $
+   124	          Padding
+   125	            { low = [rclass --> rcLow],

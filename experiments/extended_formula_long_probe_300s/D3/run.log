@@ -1,0 +1,21 @@
+"############################## extended_300s_D3_rule04 ##############################"
+====> Slice(Pad(A)) ⇒ A
+>>> Bool
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying rule Slice(Pad(A)) ⇒ A
+Verifying with ndim: fromList [(rclass,1)]
+[BOUND-INFERENCE-START]
+# all conditions: 1
+# all accesses: 2
+# filtered conditions: 1
+# filtered accesses: 1
+[BOUND-INFERENCE-END]: elapsed=0.12765868199858232s
+Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Inferred bounds: fromList [(rclass,1)]
+[INFO-Bool]: Number of bounded verification tasks: 1
+[TASK-START]: ndim=fromList [(rclass,1)]
+Verifying with ndim: fromList [(rclass,1)]
+[STAGE-START]: precondition-weakest-check
+[STAGE-END]: precondition-weakest-check, elapsed=7.648895799866295e-2s
+  Pre-condition is stronger than needed.
+[STAGE-START]: precondition-valid-input-check

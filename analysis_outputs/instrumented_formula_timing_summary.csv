@@ -1,0 +1,6 @@
+variant,description,status,run_exit_code,wall_seconds,max_rss_kb,success_overall_runtime_sec,task_start_count,task_end_count,task_fail_count,stage_start_count,stage_end_count,stage_fail_count,last_timing_marker
+D0,Baseline,SUCCESS_60S,0,2.07,82816,1.198591148997366,3,3,0,9,0,0,"[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.3141881720002857s"
+D1,newMap(rcSize) + sz>=1,SUCCESS_60S,0,2.00,82460,1.1395091470003536,3,3,0,9,0,0,"[TASK-END]: ndim=fromList [(rclass,1)], elapsed=0.3163737779977964s"
+D2,newMap(rcSize) + sz>=0,TIMEOUT_60S,124,60.01,82812,,0,0,0,0,0,0,
+D3,"newMap(rcSize), no size lower bound",TIMEOUT_60S,124,60.01,82672,,0,0,0,0,0,0,
+H1,remove explicit rcHigh>=0,TIMEOUT_60S,124,60.01,82816,,0,0,0,0,0,0,

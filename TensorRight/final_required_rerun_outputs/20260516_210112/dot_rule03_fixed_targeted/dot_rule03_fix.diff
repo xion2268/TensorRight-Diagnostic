@@ -1,0 +1,11 @@
+--- "/mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/final_required_rerun_outputs/20260516_210112/dot_rule03_fixed_targeted/Main.hs.before_dot_rule03_fix"	2026-05-16 22:55:32.591959400 -0500
++++ "/mnt/c/Users/danda/Desktop/UWM/2026_spring/COMPSCI 790/TensorRight_Project/repo/TensorRight/final_required_rerun_outputs/20260516_210112/dot_rule03_fixed_targeted/Main.hs.after_dot_rule03_fix"	2026-05-16 22:55:32.659864300 -0500
+@@ -103,7 +103,7 @@
+   siRelation [sibcLhs, sibcRhs] $ \[vsibcLhs, vsibcRhs] -> vsibcLhs .== vsibcRhs
+   checkSIMap [siabLhs, sibcLhs] [siabRhs, sibcRhs]
+ 
+-  rewrite "Dot(A,Dot(B,C)) ⇒ Dot(Dot(A,B),C)" lhs lhs
++  rewrite "Dot(A,Dot(B,C)) ⇒ Dot(Dot(A,B),C)" lhs rhs
+ 
+ rule04 :: forall a. NumRule a
+ rule04 _ = do

@@ -1,0 +1,151 @@
+cradle:
+  stack:
+    - path: "./src"
+      component: "tensor-right:lib"
+
+    - path: "./rules/debug/Main.hs"
+      component: "tensor-right:exe:rules-debug"
+
+    - path: "./rules/debug/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-debug"
+
+    - path: "./rules/xla/add/Main.hs"
+      component: "tensor-right:exe:rules-xla-add"
+
+    - path: "./rules/xla/add/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-add"
+
+    - path: "./rules/xla/broadcast/Main.hs"
+      component: "tensor-right:exe:rules-xla-broadcast"
+
+    - path: "./rules/xla/broadcast/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-broadcast"
+
+    - path: "./rules/xla/clamp/Main.hs"
+      component: "tensor-right:exe:rules-xla-clamp"
+
+    - path: "./rules/xla/clamp/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-clamp"
+
+    - path: "./rules/xla/compare/Main.hs"
+      component: "tensor-right:exe:rules-xla-compare"
+
+    - path: "./rules/xla/compare/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-compare"
+
+    - path: "./rules/xla/concat/Main.hs"
+      component: "tensor-right:exe:rules-xla-concat"
+
+    - path: "./rules/xla/concat/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-concat"
+
+    - path: "./rules/xla/conv/Main.hs"
+      component: "tensor-right:exe:rules-xla-conv"
+
+    - path: "./rules/xla/conv/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-conv"
+
+    - path: "./rules/xla/divmod/Main.hs"
+      component: "tensor-right:exe:rules-xla-divmod"
+
+    - path: "./rules/xla/divmod/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-divmod"
+
+    - path: "./rules/xla/dot/Main.hs"
+      component: "tensor-right:exe:rules-xla-dot"
+
+    - path: "./rules/xla/dot/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-dot"
+
+    - path: "./rules/xla/dyslice/Main.hs"
+      component: "tensor-right:exe:rules-xla-dyslice"
+
+    - path: "./rules/xla/dyslice/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-dyslice"
+
+    - path: "./rules/xla/dyupslice/Main.hs"
+      component: "tensor-right:exe:rules-xla-dyupslice"
+
+    - path: "./rules/xla/dyupslice/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-dyupslice"
+
+    - path: "./rules/xla/generalize/Main.hs"
+      component: "tensor-right:exe:rules-xla-generalize"
+
+    - path: "./rules/xla/generalize/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-generalize"
+
+    - path: "./rules/xla/iota/Main.hs"
+      component: "tensor-right:exe:rules-xla-iota"
+
+    - path: "./rules/xla/iota/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-iota"
+
+    - path: "./rules/xla/logical/Main.hs"
+      component: "tensor-right:exe:rules-xla-logical"
+
+    - path: "./rules/xla/logical/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-logical"
+
+    - path: "./rules/xla/max/Main.hs"
+      component: "tensor-right:exe:rules-xla-max"
+
+    - path: "./rules/xla/max/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-max"
+
+    - path: "./rules/xla/mul/Main.hs"
+      component: "tensor-right:exe:rules-xla-mul"
+
+    - path: "./rules/xla/mul/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-mul"
+
+    - path: "./rules/xla/not/Main.hs"
+      component: "tensor-right:exe:rules-xla-not"
+
+    - path: "./rules/xla/not/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-not"
+
+    - path: "./rules/xla/pad/Main.hs"
+      component: "tensor-right:exe:rules-xla-pad"
+
+    - path: "./rules/xla/pad/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-pad"
+
+    - path: "./rules/xla/reduce/Main.hs"
+      component: "tensor-right:exe:rules-xla-reduce"
+
+    - path: "./rules/xla/reduce/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-reduce"
+
+    - path: "./rules/xla/relabel/Main.hs"
+      component: "tensor-right:exe:rules-xla-relabel"
+
+    - path: "./rules/xla/relabel/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-relabel"
+
+    - path: "./rules/xla/reverse/Main.hs"
+      component: "tensor-right:exe:rules-xla-reverse"
+
+    - path: "./rules/xla/reverse/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-reverse"
+
+    - path: "./rules/xla/select/Main.hs"
+      component: "tensor-right:exe:rules-xla-select"
+
+    - path: "./rules/xla/select/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-select"
+
+    - path: "./rules/xla/slice/Main.hs"
+      component: "tensor-right:exe:rules-xla-slice"
+
+    - path: "./rules/xla/slice/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-slice"
+
+    - path: "./rules/xla/sub/Main.hs"
+      component: "tensor-right:exe:rules-xla-sub"
+
+    - path: "./rules/xla/sub/Paths_tensor_right.hs"
+      component: "tensor-right:exe:rules-xla-sub"
+
+    - path: "./test"
+      component: "tensor-right:test:spec"
