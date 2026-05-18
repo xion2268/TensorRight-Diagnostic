@@ -5,7 +5,6 @@
 1. Read the root `README.md`.
 2. Read `docs/UPSTREAM_ATTRIBUTION.md` to understand what comes from the public TensorRight repository and what was added for this study.
 3. Read `docs/RESULT_MANIFEST.md` to locate report-relevant result files.
-4. Read `paper/TensorRight_Final_Report.pdf` if included.
 
 ## Main directory roles
 
@@ -15,7 +14,6 @@
 | `experiments/` | Selected raw logs and run outputs referenced by the report |
 | `analysis_outputs/` | Report-ready CSV/Markdown summaries |
 | `docs/` | Reproducibility and attribution documentation |
-| `paper/` | Final course report |
 | `materials/` | Supporting snippets and presentation materials |
 | `archive/` | Development-only scripts and superseded outputs retained for traceability |
 
