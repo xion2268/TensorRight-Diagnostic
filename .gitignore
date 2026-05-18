@@ -15,3 +15,10 @@
 # Optional local solver build trees if copied by mistake
 cvc5*/
 libpoly*/
+
+# Local rerun artifacts and temporary caches
+**/__pycache__/
+**/*.tmp
+**/*.bak
+**/.idea/
+**/.vscode/

@@ -1,5 +1,10 @@
 # Paper
 
-Place the final submitted course report PDF here if you want the GitHub repository to include the manuscript.
+This folder may contain the final course report associated with the artifact repository:
 
-The report should point readers to this repository URL in the final "Project Links" section.
+- `TensorRight_Final_Report.docx`
+- `TensorRight_Final_Report.pdf`
+
+The repository URL reported in the manuscript is:
+
+`https://github.com/xion2268/TensorRight-Diagnostic`
