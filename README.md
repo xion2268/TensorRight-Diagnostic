@@ -50,7 +50,7 @@ TensorRight-Diagnostic/
 ├── experiments/                 # Selected raw outputs used by the report
 ├── analysis_outputs/            # Report-ready summaries
 ├── docs/                        # Attribution, reproducibility, and result maps
-├── paper/                       # Final course report, if included
+├── paper/                       # Note on the separately submitted course report
 ├── materials/                   # Supporting snippets and presentation materials
 └── archive/                     # Development-only scripts and superseded outputs
 ```
